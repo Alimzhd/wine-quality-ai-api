@@ -13,31 +13,20 @@
       theme: {
         extend: {
           colors: {
-            canvas: '#FAF9F6',
-            paper: '#FFFFFF',
-            well: '#F2EEE7',
-            hairline: '#E4DDD3',
-            divider: '#EDE8DF',
-            ink: '#1A1315',
-            secondary: '#564B4F',
-            muted: '#6C6266',
-            oxblood: {
-              DEFAULT: '#260A15',
-              elevated: '#320E1D',
-              line: 'rgba(250, 244, 232, 0.14)',
-            },
-            parchment: '#FAF4E8',
+            canvas: '#F5F4F0',
+            ink: '#181416',
+            secondary: '#524B4E',
+            muted: '#6D666A',
             wine: {
               DEFAULT: '#6D1D3A',
-              hover: '#511229',
-              active: '#3C0C1E',
-              tint: '#F7EBF0',
-              border: '#DFC1CC',
+              hover: '#56152D',
+              active: '#420F22',
+              tint: '#F6E8EE',
             },
           },
           fontFamily: {
             brand: ['"Instrument Serif"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
             mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
@@ -51,154 +40,197 @@
     }
 
     ::selection {
-      background-color: #6D1D3A;
-      color: #FAF4E8;
+      background-color: rgba(109, 29, 58, 0.18);
+      color: #420F22;
     }
 
+    /* Static lightweight ambient wash (0ms JS cost) so glass rims catch soft light */
     body {
-      background-color: #FAF9F6;
-      color: #1A1315;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: #F4F3EF;
+      background-image:
+        radial-gradient(62% 52% at 88% 4%, rgba(109, 29, 58, 0.08) 0%, rgba(109, 29, 58, 0) 68%),
+        radial-gradient(55% 48% at 10% 10%, rgba(226, 211, 198, 0.42) 0%, rgba(244, 243, 239, 0) 70%),
+        radial-gradient(48% 42% at 50% 96%, rgba(109, 29, 58, 0.045) 0%, rgba(244, 243, 239, 0) 72%);
+      background-attachment: fixed;
+      color: #181416;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      /* Subtle tactile wine-paper atmosphere */
-      background-image: radial-gradient(rgba(109, 29, 58, 0.045) 0.5px, transparent 0.5px);
-      background-size: 24px 24px;
     }
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Architectural registration crosshairs inspired by Lusion's editorial grid */
-    .crosshair {
-      position: relative;
+    /* Balanced Liquid Glass: applied only to 4 top-level containers for silky 60fps performance */
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(24, 20, 22, 0.055),
+        0 8px 24px -12px rgba(28, 16, 21, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    .crosshair::before,
-    .crosshair::after {
-      content: "+";
-      position: absolute;
-      top: -9px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      line-height: 1;
-      color: rgba(109, 29, 58, 0.42);
-      pointer-events: none;
-      user-select: none;
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.78);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      backdrop-filter: blur(18px) saturate(155%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 0 0 1px rgba(24, 20, 22, 0.05),
+        0 18px 42px -22px rgba(28, 16, 21, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
-    .crosshair::before {
-      left: -4px;
-    }
-
-    .crosshair::after {
-      right: -4px;
-    }
-
-    /* Inverted Cellar Oxblood Verdict Plaque (Casa Momo editorial contrast) */
-    .verdict-plaque {
-      background:
-        radial-gradient(120% 90% at 88% 12%, rgba(139, 38, 75, 0.42) 0%, rgba(38, 10, 21, 0) 62%),
-        linear-gradient(165deg, #2C0C18 0%, #1E0710 100%);
-      color: #FAF4E8;
+    /* Material 3 Surface Container Tonal Well (no blur overhead on nested children) */
+    .tonal-group {
+      background: rgba(244, 242, 237, 0.78);
       border-radius: 16px;
-      border: 1px solid rgba(109, 29, 58, 0.32);
+      border: 1px solid rgba(24, 20, 22, 0.055);
+      overflow: hidden;
     }
 
-    /* Preset tactile pills (Lusion-style micro-dot + dark active pill) */
-    .preset-bar {
-      display: inline-grid;
+    .verdict-well {
+      background: linear-gradient(140deg, rgba(109, 29, 58, 0.06) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(244, 242, 237, 0.65) 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(109, 29, 58, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Apple-style sliding glass segmented control */
+    .segmented-control {
+      position: relative;
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.25rem;
-      padding: 0.25rem;
+      padding: 3px;
       border-radius: 999px;
-      background-color: #EFEAE2;
-      border: 1px solid #E4DDD3;
+      background: rgba(24, 20, 22, 0.055);
+      box-shadow: inset 0 1px 2px rgba(24, 20, 22, 0.05);
     }
 
-    .preset-pill {
+    .segmented-thumb {
+      display: block;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 1px 3px rgba(24, 20, 22, 0.1),
+        0 0 0 0.5px rgba(24, 20, 22, 0.05),
+        inset 0 1px 0 #FFFFFF;
+      transform: translateX(calc(var(--seg-index, 1) * 100%));
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      pointer-events: none;
+    }
+
+    .segmented-control[data-has-active="false"] .segmented-thumb {
+      opacity: 0;
+    }
+
+    .preset-seg {
+      position: relative;
+      z-index: 1;
+      padding: 0.38rem 0.25rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: #524B4E;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    @media (min-width: 440px) {
+      .preset-seg {
+        padding: 0.38rem 0.5rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    .preset-seg:hover {
+      color: #181416;
+    }
+
+    .preset-seg[aria-pressed="true"] {
+      color: #6D1D3A;
+      font-weight: 600;
+    }
+
+    .preset-seg:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: -1px;
+    }
+
+    /* Unified macOS Settings / Inspector Parameter Rows */
+    .param-row {
+      padding: 0.34rem 0.8rem;
+      transition: background-color 120ms ease;
+    }
+
+    .param-row:hover {
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .param-row:focus-within {
+      background-color: rgba(255, 255, 255, 0.82);
+    }
+
+    .param-row-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "label value"
+        "slider slider";
+      align-items: center;
+      column-gap: 0.75rem;
+      row-gap: 0.15rem;
+    }
+
+    @media (min-width: 520px) {
+      .param-row-grid {
+        grid-template-columns: 122px minmax(0, 1fr) auto;
+        grid-template-areas: "label slider value";
+        row-gap: 0;
+      }
+    }
+
+    .param-label {
+      grid-area: label;
+    }
+
+    .param-slider-col {
+      grid-area: slider;
+    }
+
+    .param-value-col {
+      grid-area: value;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.375rem;
-      white-space: nowrap;
-      border-radius: 999px;
-      padding: 0.42rem 0.75rem;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #564B4F;
-      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
-    }
-
-    .preset-pill:hover {
-      color: #1A1315;
-    }
-
-    .preset-pill .pill-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background-color: currentColor;
-      opacity: 0.35;
-      transition: opacity 180ms ease, transform 180ms ease;
-    }
-
-    .preset-pill[aria-pressed="true"] {
-      background-color: #260A15;
-      color: #FAF4E8;
-    }
-
-    .preset-pill[aria-pressed="true"] .pill-dot {
-      opacity: 1;
-      background-color: #E7B8C8;
-      transform: scale(1.15);
-    }
-
-    .preset-pill:focus-visible {
-      outline: 2px solid #6D1D3A;
-      outline-offset: 2px;
-    }
-
-    /* Compact dual-control assay field (inline numeric readout + hairline native slider) */
-    .assay-cell {
-      padding: 0.55rem 0.7rem 0.35rem;
-      border-radius: 10px;
-      border: 1px solid #EAE3D9;
-      background-color: #FFFFFF;
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-
-    .assay-cell:hover {
-      border-color: #D4C9BA;
-    }
-
-    .assay-cell:focus-within {
-      border-color: #6D1D3A;
-      box-shadow: 0 0 0 3px rgba(109, 29, 58, 0.08);
-    }
-
-    .param-num-wrap {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.25rem;
+      gap: 0.35rem;
     }
 
     .param-input {
-      width: 4.4rem;
-      border: 0;
-      border-bottom: 1px solid transparent;
-      background: transparent;
-      padding: 0 0.1rem;
+      width: 4.15rem;
+      height: 1.625rem;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 20, 22, 0.1);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0 0.45rem;
       text-align: right;
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      color: #1A1315;
+      color: #181416;
       font-variant-numeric: tabular-nums;
       appearance: textfield;
       -moz-appearance: textfield;
-      transition: border-color 140ms ease;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
     }
 
     .param-input::-webkit-outer-spin-button,
@@ -209,26 +241,30 @@
 
     .param-input:focus {
       outline: none;
-      border-bottom-color: #6D1D3A;
+      border-color: #6D1D3A;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(109, 29, 58, 0.13);
     }
 
     .param-unit {
+      width: 2.85rem;
+      text-align: left;
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.66rem;
-      color: #776D71;
+      font-size: 0.67rem;
+      color: #6D666A;
       white-space: nowrap;
       user-select: none;
     }
 
-    /* Native range slider (modern-web-guidance: slider) with >= 3:1 track contrast */
-    input[type="range"].assay-slider {
-      --slider-track-size: 2px;
-      --slider-thumb-size: 12px;
+    /* Native Apple-style range slider (modern-web-guidance: slider) with >= 3:1 track contrast */
+    input[type="range"].mac-slider {
+      --slider-track-size: 3px;
+      --slider-thumb-size: 14px;
       --slider-track-radius: 999px;
       --slider-thumb-radius: 50%;
-      --slider-track-color: #968D85;
+      --slider-track-color: #928A84;
       --slider-fill-color: #6D1D3A;
-      --slider-thumb-color: #6D1D3A;
+      --slider-thumb-color: #FFFFFF;
       --slider-direction: to right;
       --attr-min: attr(min type(<number>), 0);
       --attr-max: attr(max type(<number>), 100);
@@ -239,8 +275,8 @@
 
       appearance: none;
       inline-size: 100%;
-      block-size: 1.4rem;
-      margin: 0.1rem 0 0;
+      block-size: 1.25rem;
+      margin: 0;
       padding: 0;
       border: 0;
       border-radius: 0;
@@ -250,7 +286,7 @@
     }
 
     @supports not (opacity: progress(1, 0, 100)) {
-      input[type="range"].assay-slider {
+      input[type="range"].mac-slider {
         --slider-progress: calc(
           (var(--control-value) - var(--attr-min)) /
           (var(--attr-max) - var(--attr-min)) * 100%
@@ -258,7 +294,7 @@
       }
     }
 
-    input[type="range"].assay-slider::-webkit-slider-runnable-track {
+    input[type="range"].mac-slider::-webkit-slider-runnable-track {
       block-size: var(--slider-track-size);
       border: 0;
       border-radius: var(--slider-track-radius);
@@ -269,172 +305,109 @@
       );
     }
 
-    input[type="range"].assay-slider::-webkit-slider-thumb {
+    input[type="range"].mac-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       inline-size: var(--slider-thumb-size);
       block-size: var(--slider-thumb-size);
       margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
-      border: 2px solid #FAF9F6;
+      border: 0.5px solid rgba(24, 20, 22, 0.14);
       border-radius: var(--slider-thumb-radius);
       background: var(--slider-thumb-color);
-      box-shadow: 0 0 0 1px rgba(109, 29, 58, 0.35);
-      transition: transform 120ms ease;
+      box-shadow: 0 1px 4px rgba(24, 20, 22, 0.24), 0 0 0 1px rgba(109, 29, 58, 0.18);
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
 
-    input[type="range"].assay-slider:hover::-webkit-slider-thumb {
-      transform: scale(1.18);
+    input[type="range"].mac-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.12);
+      box-shadow: 0 2px 6px rgba(24, 20, 22, 0.26), 0 0 0 2px rgba(109, 29, 58, 0.2);
     }
 
-    input[type="range"].assay-slider::-moz-range-track {
+    input[type="range"].mac-slider::-moz-range-track {
       block-size: var(--slider-track-size);
       border: 0;
       border-radius: var(--slider-track-radius);
       background: var(--slider-track-color);
     }
 
-    input[type="range"].assay-slider::-moz-range-progress {
+    input[type="range"].mac-slider::-moz-range-progress {
       block-size: var(--slider-track-size);
       border-radius: var(--slider-track-radius);
       background: var(--slider-fill-color);
     }
 
-    input[type="range"].assay-slider::-moz-range-thumb {
+    input[type="range"].mac-slider::-moz-range-thumb {
       inline-size: var(--slider-thumb-size);
       block-size: var(--slider-thumb-size);
-      border: 2px solid #FAF9F6;
+      border: 0.5px solid rgba(24, 20, 22, 0.14);
       border-radius: var(--slider-thumb-radius);
       background: var(--slider-thumb-color);
-      box-shadow: 0 0 0 1px rgba(109, 29, 58, 0.35);
+      box-shadow: 0 1px 4px rgba(24, 20, 22, 0.24), 0 0 0 1px rgba(109, 29, 58, 0.18);
     }
 
-    input[type="range"].assay-slider:focus-visible {
+    input[type="range"].mac-slider:focus-visible {
       outline: 2px solid #6D1D3A;
-      outline-offset: 3px;
-      border-radius: 4px;
+      outline-offset: 2px;
+      border-radius: 6px;
     }
 
     /* Post-interaction validation using :user-invalid with :is() fallback guard */
     .field-error {
       display: none;
-      margin-top: 0.25rem;
-      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      font-size: 0.72rem;
       line-height: 1.35;
       color: #B42318;
     }
 
-    .assay-cell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)),
-    .assay-cell.cell-invalid-fallback {
-      border-color: #B42318;
-      background-color: #FEF5F4;
-      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.08);
+    .param-row:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)),
+    .param-row.row-invalid-fallback {
+      background-color: rgba(254, 242, 242, 0.85);
     }
 
-    .assay-cell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)) + .field-error,
-    .assay-cell.cell-invalid-fallback + .field-error {
+    :is(.param-input:user-invalid, .param-input.user-invalid-fallback) {
+      border-color: #B42318;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.12);
+    }
+
+    .param-row:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)) .field-error,
+    .param-row.row-invalid-fallback .field-error {
       display: flex;
       align-items: baseline;
-      gap: 0.28rem;
+      gap: 0.3rem;
     }
 
-    /* Lusion-inspired magnetic pill CTA with kinetic rolling text mask */
-    .cta-magnetic {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      height: 3rem;
-      padding: 0 1.25rem;
+    /* Tactile Apple / Material 3 Primary Capsule Button */
+    .cta-primary {
+      background: linear-gradient(180deg, #7C2444 0%, #631834 100%);
+      color: #FFFFFF;
       border-radius: 999px;
-      background-color: #6D1D3A;
-      color: #FAF4E8;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      transition: background-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      box-shadow:
+        0 10px 22px -10px rgba(109, 29, 58, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 140ms ease, filter 160ms ease, box-shadow 160ms ease;
     }
 
-    .cta-magnetic:hover:not(:disabled) {
-      background-color: #511229;
+    .cta-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow:
+        0 12px 26px -10px rgba(109, 29, 58, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
-    .cta-magnetic:disabled {
+    .cta-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .cta-primary:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .cta-magnetic:focus-visible {
+    .cta-primary:focus-visible {
       outline: 2px solid #6D1D3A;
       outline-offset: 3px;
-    }
-
-    .cta-roll-mask {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      height: 1.25rem;
-      overflow: hidden;
-      line-height: 1.25rem;
-    }
-
-    .cta-roll-line {
-      display: block;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .cta-magnetic:hover:not(:disabled) .cta-roll-line {
-        transform: translateY(-100%);
-      }
-
-      .cta-magnetic:hover:not(:disabled) .cta-indicator-dot {
-        transform: scale(0);
-        opacity: 0;
-      }
-
-      .cta-magnetic:hover:not(:disabled) .cta-indicator-arrow {
-        transform: translateX(0);
-        opacity: 1;
-      }
-
-      .stage-reveal {
-        animation: stageReveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      .stage-reveal-delay {
-        animation: stageReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
-      }
-
-      .radar-polygon {
-        transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .confidence-fill {
-        transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .spin-active {
-        animation: spin 750ms linear infinite;
-      }
-    }
-
-    @keyframes stageReveal {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
     }
 
     /* Accessible visually-hidden utility */
@@ -450,7 +423,7 @@
       white-space: nowrap !important;
     }
 
-    /* Native <details> disclosure inside dark oxblood plaque */
+    /* Native <details> disclosure for Raw JSON */
     details.json-disclosure > summary {
       list-style: none;
       display: flex;
@@ -498,20 +471,40 @@
         transition: block-size 240ms ease-in-out, content-visibility 240ms ease-in-out, display 240ms ease-in-out;
         transition-behavior: allow-discrete;
       }
+
+      .confidence-fill {
+        transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .radar-polygon {
+        transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .spin-active {
+        animation: spin 750ms linear infinite;
+      }
     }
 
-    /* Full-width Editorial SQLite Tasting Ledger (responsive-table + single-line-overflow) */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* macOS Finder-inspired Responsive History Table */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
       max-block-size: min(420px, 55vh);
       container-type: inline-size;
+      border-radius: 14px;
+      border: 1px solid rgba(24, 20, 22, 0.06);
+      background: rgba(255, 255, 255, 0.65);
     }
 
     .table-wrapper:focus-visible {
       outline: 2px solid #6D1D3A;
       outline-offset: 2px;
-      border-radius: 6px;
     }
 
     table.history-table {
@@ -533,21 +526,20 @@
     }
 
     table.history-table thead th {
-      background-color: #FAF9F6;
-      color: #6C6266;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.6875rem;
-      font-weight: 500;
+      background-color: #F6F4F0;
+      color: #6D666A;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-align: left;
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid #E4DDD3;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid rgba(24, 20, 22, 0.07);
       white-space: nowrap;
     }
 
     table.history-table tbody th,
     table.history-table tbody td {
-      padding: 0.8rem 0.75rem;
-      border-bottom: 1px solid #EDE8DF;
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid rgba(24, 20, 22, 0.05);
       font-size: 0.8125rem;
       vertical-align: middle;
     }
@@ -559,23 +551,23 @@
 
     table.history-table tbody tr[data-log-id] {
       cursor: pointer;
-      transition: background-color 130ms ease;
+      transition: background-color 110ms ease;
     }
 
     table.history-table tbody tr[data-log-id]:hover {
-      background-color: #F4EFE8;
+      background-color: rgba(109, 29, 58, 0.04);
     }
 
     table.history-table tbody tr[data-selected="true"] {
-      background-color: #F7EBF0;
+      background-color: rgba(109, 29, 58, 0.075);
     }
 
     table.history-table tbody tr[data-selected="true"] th:first-child {
-      box-shadow: inset 2px 0 0 #6D1D3A;
+      box-shadow: inset 3px 0 0 #6D1D3A;
     }
 
     table.history-table tbody th {
-      font-weight: 500;
+      font-weight: 600;
       text-align: left;
       background-color: inherit;
     }
@@ -585,10 +577,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #463C40;
+      color: #4A4346;
     }
 
     @container (width < 640px) {
+      .table-wrapper {
+        border: 0;
+        background: transparent;
+      }
+
       table.history-table,
       table.history-table thead,
       table.history-table tbody,
@@ -607,10 +604,10 @@
       }
 
       table.history-table tbody tr[data-log-id] {
-        margin-block-end: 0.75rem;
-        border: 1px solid #E4DDD3;
-        border-radius: 12px;
-        background-color: #FFFFFF;
+        margin-block-end: 0.7rem;
+        border: 1px solid rgba(24, 20, 22, 0.07);
+        border-radius: 14px;
+        background-color: rgba(255, 255, 255, 0.88);
         overflow: hidden;
       }
 
@@ -619,8 +616,8 @@
       }
 
       table.history-table tbody tr[data-selected="true"] {
-        border-color: #DFC1CC;
-        background-color: #FAF3F6;
+        border-color: rgba(109, 29, 58, 0.35);
+        background-color: #FAF2F5;
       }
 
       table.history-table tbody tr[data-selected="true"] th:first-child {
@@ -631,13 +628,13 @@
         position: sticky;
         inset-block-start: 0;
         z-index: 1;
-        background-color: #F4EFE8;
-        border-bottom: 1px solid #E4DDD3;
-        padding: 0.5rem 0.75rem;
+        background-color: #F4F2EE;
+        border-bottom: 1px solid rgba(24, 20, 22, 0.06);
+        padding: 0.5rem 0.85rem;
       }
 
       table.history-table tbody tr[data-selected="true"] th {
-        background-color: #F5E5EC;
+        background-color: #F5E6EC;
       }
 
       table.history-table tbody td {
@@ -645,15 +642,14 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 0.75rem;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #F2EDE6;
+        padding: 0.48rem 0.85rem;
+        border-bottom: 1px solid rgba(24, 20, 22, 0.045);
       }
 
       table.history-table tbody td::before {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.6875rem;
+        font-size: 0.72rem;
         font-weight: 500;
-        color: #6C6266;
+        color: #6D666A;
         flex-shrink: 0;
       }
 
@@ -664,231 +660,211 @@
       table.history-table tbody td:nth-child(6) {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.25rem;
+        gap: 0.2rem;
       }
       table.history-table tbody td:nth-child(6)::before { content: var(--label-6); }
     }
   </style>
 </head>
-<body class="min-h-screen bg-canvas text-ink">
-  <!-- Band 1: Full-Bleed Architectural Masthead -->
-  <header class="sticky top-0 z-30 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-10">
-      <div class="flex items-center gap-3 min-w-0">
-        <svg class="h-5 w-5 shrink-0 text-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7.5 3h9l-.9 6.2a4.6 4.6 0 0 1-9.2 0L7.5 3Z" />
-          <path d="M12 13.8V21M8.5 21h7" />
-        </svg>
+<body class="min-h-screen text-ink">
+  <div class="mx-auto max-w-[1340px] px-4 py-3.5 sm:px-6 lg:px-8 lg:py-4">
+    <!-- Floating Translucent macOS Glass Top Bar -->
+    <header class="glass-bar sticky top-3 z-30 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl px-4 py-2 sm:rounded-full sm:px-5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-wine/10 text-wine" aria-hidden="true">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 3h9l-.9 6.2a4.6 4.6 0 0 1-9.2 0L7.5 3Z" />
+            <path d="M12 13.8V21M8.5 21h7" />
+          </svg>
+        </span>
         <h1 class="leading-snug">
           <span class="font-brand text-[25px] tracking-[-0.015em] text-ink">VinoSense AI</span>
-          <span class="mx-2 text-hairline" aria-hidden="true">/</span>
-          <span class="text-[13px] font-normal text-secondary">Prediksi Kualitas Wine</span>
+          <span class="mx-2 text-black/15" aria-hidden="true">·</span>
+          <span class="text-[13px] font-medium text-secondary">Prediksi Kualitas Wine</span>
         </h1>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="masthead-count" class="hidden font-mono text-[11px] text-muted tabular-nums sm:inline">0 log SQLite</span>
-        <span class="hidden h-3 w-px bg-hairline sm:inline-block" aria-hidden="true"></span>
+      <div class="flex items-center gap-2">
+        <span id="masthead-count" class="hidden rounded-full bg-black/[0.04] px-2.5 py-1 font-mono text-[11px] font-medium text-muted tabular-nums sm:inline">0 log</span>
         <button
           id="status-pill"
           type="button"
           title="Klik untuk cek ulang koneksi server FastAPI"
-          class="inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-secondary transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+          class="inline-flex items-center gap-2 rounded-full bg-black/[0.04] px-3 py-1 text-xs font-medium text-secondary transition-colors hover:bg-black/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
         >
-          <span id="status-dot" class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+          <span id="status-dot" class="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true"></span>
           <span id="status-text">Memeriksa backend...</span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="mx-auto max-w-[1380px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
-    <!-- Band 2: Asymmetric Editorial Workbench (Assay Console + Dark Oxblood Verdict Plaque) -->
-    <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-8">
-      <!-- Left Wing (6 cols): Interactive Assay Console -->
-      <section aria-labelledby="input-panel-heading" class="stage-reveal lg:col-span-6">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-baseline gap-2.5">
-            <span class="font-mono text-[11px] text-wine">01</span>
-            <h2 id="input-panel-heading" class="text-[13px] font-semibold tracking-[-0.01em] text-ink">
+    <main class="space-y-5">
+      <!-- Main Two-Panel Liquid Glass Workspace -->
+      <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <!-- Left Glass Panel: Unified macOS Settings-Style Parameter Console -->
+        <section aria-labelledby="input-panel-heading" class="glass-surface p-4 sm:p-5 lg:col-span-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="input-panel-heading" class="text-[15px] font-semibold tracking-[-0.015em] text-ink">
               Parameter Kimia Wine
             </h2>
+            <span class="rounded-full bg-black/[0.045] px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">
+              11 fitur · UCI
+            </span>
           </div>
 
-          <!-- Lusion-inspired tactile pill preset switcher -->
-          <div class="preset-bar" role="group" aria-label="Preset sampel uji">
-            <button type="button" data-preset="high" class="preset-pill">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>Sampel High</span>
-            </button>
-            <button type="button" data-preset="medium" class="preset-pill">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>Sampel Medium</span>
-            </button>
-            <button type="button" data-preset="low" class="preset-pill">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>Sampel Low</span>
-            </button>
+          <!-- Apple Sliding Glass Segmented Control -->
+          <div id="preset-segmented" class="segmented-control mb-3" data-has-active="true" role="group" aria-label="Preset sampel uji">
+            <span class="segmented-thumb" aria-hidden="true"></span>
+            <button type="button" data-preset="high" data-index="0" class="preset-seg">Sampel High</button>
+            <button type="button" data-preset="medium" data-index="1" class="preset-seg">Sampel Medium</button>
+            <button type="button" data-preset="low" data-index="2" class="preset-seg">Sampel Low</button>
           </div>
-        </div>
 
-        <form id="predict-form" class="space-y-4">
-          <div id="fields-container" class="space-y-4"></div>
+          <form id="predict-form" class="space-y-3">
+            <div id="fields-container" class="space-y-2.5"></div>
 
-          <div
-            id="form-alert"
-            role="alert"
-            class="hidden rounded-xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-xs leading-relaxed text-red-900"
-          ></div>
+            <div
+              id="form-alert"
+              role="alert"
+              class="hidden rounded-2xl border border-red-200/80 bg-red-50/90 px-4 py-2.5 text-xs leading-relaxed text-red-900"
+            ></div>
 
-          <div class="pt-1">
-            <button id="submit-btn" type="submit" class="cta-magnetic">
-              <span class="flex items-center gap-2.5">
-                <span id="submit-spinner" class="hidden h-3.5 w-3.5 rounded-full border-[1.75px] border-parchment/30 border-t-parchment spin-active" aria-hidden="true"></span>
-                <span class="cta-roll-mask">
-                  <span id="submit-label-primary" class="cta-roll-line">Prediksi Kualitas</span>
-                  <span id="submit-label-alt" class="cta-roll-line font-semibold tracking-[-0.01em]" aria-hidden="true">Prediksi Kualitas</span>
-                </span>
-              </span>
-              <span class="relative flex h-5 w-5 items-center justify-center" aria-hidden="true">
-                <span id="submit-dot" class="cta-indicator-dot h-1.5 w-1.5 rounded-full bg-parchment transition-all duration-200"></span>
-                <span id="submit-arrow" class="cta-indicator-arrow absolute -translate-x-1.5 opacity-0 transition-all duration-200">
-                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                </span>
-              </span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Right Wing (6 cols): Inverted Cellar Oxblood Verdict Plaque + Live SVG Wine Fingerprint -->
-      <section aria-labelledby="result-heading" class="stage-reveal-delay lg:col-span-6 lg:sticky lg:top-20">
-        <div class="verdict-plaque p-6 sm:p-7">
-          <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-oxblood-line pb-4">
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-mono text-[11px] text-parchment/60">02</span>
-              <h2 id="result-heading" class="text-[13px] font-medium tracking-[-0.01em] text-parchment">
-                Hasil Prediksi &amp; Sidik Kimia
-              </h2>
+            <div class="pt-0.5">
+              <button id="submit-btn" type="submit" class="cta-primary inline-flex h-10 w-full items-center justify-center gap-2 px-5 text-sm font-semibold">
+                <span id="submit-spinner" class="hidden h-3.5 w-3.5 rounded-full border-2 border-white/30 border-t-white spin-active" aria-hidden="true"></span>
+                <span id="submit-label">Prediksi Kualitas</span>
+                <span id="submit-icon" class="inline-flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+              </button>
             </div>
-            <span id="result-meta" class="font-mono text-[11px] text-parchment/65 tabular-nums">Pratinjau parameter aktif</span>
+          </form>
+        </section>
+
+        <!-- Right Glass Panel: Luminous Material 3 / Liquid Glass Result & Live Radar -->
+        <section aria-labelledby="result-heading" class="glass-surface p-5 sm:p-6 lg:col-span-6 lg:sticky lg:top-20">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="result-heading" class="text-[15px] font-semibold tracking-[-0.015em] text-ink">
+              Hasil Prediksi &amp; Profil Kimia
+            </h2>
+            <span id="result-meta" class="font-mono text-[11px] text-muted tabular-nums">Pratinjau parameter aktif</span>
           </div>
 
-          <!-- Top Stage: Monumental Typographic Verdict + Live 6-Axis SVG Physicochemical Radar -->
-          <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-            <!-- Verdict Column -->
-            <div class="sm:col-span-7">
-              <!-- Empty Prompt State (before first inference) -->
-              <div id="result-empty" class="space-y-3">
-                <span class="inline-flex items-center rounded-full border border-oxblood-line px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-parchment/75">
-                  Siap Inferensi
-                </span>
-                <p class="font-sans text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-parchment sm:text-[32px]">
-                  Uji profil <span class="text-[#EBC5D3]">fisikokimia</span> wine Anda.
-                </p>
-                <p class="max-w-[34ch] text-xs leading-relaxed text-parchment/70">
-                  Geser slider atau pilih sampel preset untuk melihat bentuk profil kimia secara langsung, lalu tekan <strong class="font-medium text-parchment">Prediksi Kualitas</strong>.
-                </p>
-              </div>
-
-              <!-- Active Prediction Verdict -->
-              <div id="result-content" class="hidden space-y-4">
-                <div class="flex items-center gap-2.5">
-                  <span
-                    id="quality-badge"
-                    class="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide"
-                  ></span>
-                  <span class="font-mono text-[11px] text-parchment/60">Kelas kualitas</span>
+          <!-- Luminous Verdict + Live 6-Axis SVG Radar Well -->
+          <div class="verdict-well p-5">
+            <div class="grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
+              <div class="sm:col-span-7">
+                <!-- Empty Prompt State -->
+                <div id="result-empty" class="space-y-2.5">
+                  <span class="inline-flex items-center rounded-full bg-wine/10 px-2.5 py-0.5 text-[11px] font-semibold text-wine">
+                    Siap Inferensi
+                  </span>
+                  <p class="text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-ink">
+                    Analisis profil kimia sampel wine.
+                  </p>
+                  <p class="text-xs leading-relaxed text-secondary">
+                    Pilih preset atau geser slider di panel parameter untuk memantau bentuk profil kimia secara langsung, lalu klik <strong class="font-semibold text-ink">Prediksi Kualitas</strong>.
+                  </p>
                 </div>
 
-                <div>
-                  <p id="quality-verdict" class="font-sans text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] text-parchment sm:text-[38px]"></p>
-                  <div class="mt-3 flex items-baseline gap-2.5">
-                    <span id="confidence-value" class="font-sans text-[30px] font-semibold leading-none tracking-[-0.03em] text-[#EBC5D3] tabular-nums">0,0%</span>
-                    <span class="text-xs text-parchment/65">keyakinan model</span>
+                <!-- Active Prediction Verdict -->
+                <div id="result-content" class="hidden space-y-3.5">
+                  <div class="flex items-center gap-2">
+                    <span
+                      id="quality-badge"
+                      class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                    ></span>
+                    <span class="text-xs text-muted">Kelas kualitas</span>
+                  </div>
+
+                  <div>
+                    <p id="quality-verdict" class="text-[32px] font-bold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[36px]"></p>
+                    <div class="mt-2 flex items-baseline gap-2">
+                      <span id="confidence-value" class="text-[28px] font-bold leading-none tracking-[-0.03em] text-wine tabular-nums">0,0%</span>
+                      <span class="text-xs font-medium text-muted">keyakinan model</span>
+                    </div>
+                  </div>
+
+                  <!-- Smooth Apple Capsule Progress Meter -->
+                  <div
+                    id="confidence-meter"
+                    role="meter"
+                    aria-label="Tingkat keyakinan prediksi model"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    class="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08]"
+                  >
+                    <div id="confidence-bar" class="confidence-fill h-full rounded-full bg-wine" style="width: 0%"></div>
                   </div>
                 </div>
+              </div>
 
-                <!-- 2px Architectural Confidence Gauge -->
-                <div
-                  id="confidence-meter"
-                  role="meter"
-                  aria-label="Tingkat keyakinan prediksi model"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="0"
-                  class="h-[3px] w-full overflow-hidden rounded-full bg-parchment/15"
-                >
-                  <div id="confidence-bar" class="confidence-fill h-full rounded-full bg-[#EBC5D3]" style="width: 0%"></div>
+              <!-- Light-Mode Translucent 6-Axis SVG Radar Fingerprint -->
+              <div class="flex flex-col items-center sm:col-span-5">
+                <div class="w-full max-w-[228px]">
+                  <svg
+                    id="wine-radar-svg"
+                    viewBox="0 0 240 220"
+                    class="h-auto w-full overflow-visible"
+                    role="img"
+                    aria-label="Grafik radar 6 sumbu profil kimia sampel wine dibandingkan profil kualitas tinggi"
+                  >
+                    <g id="radar-grid" stroke="rgba(24, 20, 22, 0.11)" stroke-width="0.9" fill="none"></g>
+                    <polygon
+                      id="radar-benchmark"
+                      fill="none"
+                      stroke="rgba(24, 20, 22, 0.34)"
+                      stroke-width="1"
+                      stroke-dasharray="3 3"
+                    ></polygon>
+                    <polygon
+                      id="radar-active"
+                      class="radar-polygon"
+                      fill="rgba(109, 29, 58, 0.16)"
+                      stroke="#6D1D3A"
+                      stroke-width="1.75"
+                      stroke-linejoin="round"
+                    ></polygon>
+                    <g id="radar-dots"></g>
+                    <g id="radar-labels" fill="#524B4E" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="500"></g>
+                  </svg>
                 </div>
-              </div>
-            </div>
-
-            <!-- Live SVG Wine Fingerprint Column -->
-            <div class="flex flex-col items-center sm:col-span-5">
-              <div class="relative w-full max-w-[232px]">
-                <svg
-                  id="wine-radar-svg"
-                  viewBox="0 0 240 220"
-                  class="h-auto w-full overflow-visible"
-                  role="img"
-                  aria-label="Grafik radar 6 sumbu profil kimia sampel wine dibandingkan profil kualitas tinggi"
-                >
-                  <g id="radar-grid" stroke="rgba(250, 244, 232, 0.14)" stroke-width="0.8" fill="none"></g>
-                  <polygon
-                    id="radar-benchmark"
-                    fill="none"
-                    stroke="rgba(250, 244, 232, 0.34)"
-                    stroke-width="1"
-                    stroke-dasharray="3 3"
-                  ></polygon>
-                  <polygon
-                    id="radar-active"
-                    class="radar-polygon"
-                    fill="rgba(235, 197, 211, 0.24)"
-                    stroke="#FAF4E8"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                  ></polygon>
-                  <g id="radar-dots"></g>
-                  <g id="radar-labels" fill="rgba(250, 244, 232, 0.72)" font-family="'IBM Plex Mono', monospace" font-size="8.5"></g>
-                </svg>
-              </div>
-              <div class="mt-1 flex items-center gap-3 font-mono text-[10px] text-parchment/65">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="h-[2px] w-3 bg-parchment"></span>
-                  Sampel aktif
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="h-[1px] w-3 border-t border-dashed border-parchment/60"></span>
-                  Acuan High
-                </span>
+                <div class="mt-1 flex items-center gap-3 text-[10.5px] font-medium text-muted">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-[2px] w-3 rounded-full bg-wine"></span>
+                    Sampel aktif
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-[1px] w-3 border-t border-dashed border-black/45"></span>
+                    Acuan High
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Editorial Sommelier AI Narrative (visible after inference or row click) -->
-          <div id="ai-section" class="hidden mt-6 border-t border-oxblood-line pt-5">
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-[11px] text-parchment/65">Analisis Sommelier AI (Gemini)</span>
-              <span
-                id="ai-source-badge"
-                class="inline-flex items-center rounded-full border border-oxblood-line bg-parchment/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-parchment"
-              >Gemini 3.5 Flash Lite</span>
+          <!-- Material 3 Tonal Container: Analisis Sommelier AI + Raw JSON -->
+          <div id="ai-section" class="hidden mt-4 space-y-3.5">
+            <div class="tonal-group p-4">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-ink">Analisis Sommelier AI (Gemini)</span>
+                <span
+                  id="ai-source-badge"
+                  class="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-medium"
+                >Gemini 3.5 Flash Lite</span>
+              </div>
+              <p id="ai-explanation" class="max-w-[60ch] text-[14px] leading-[1.68] text-secondary"></p>
             </div>
-            <p id="ai-explanation" class="max-w-[58ch] text-[14.5px] leading-[1.72] text-parchment/90"></p>
 
-            <!-- Flush Native <details> Raw JSON Viewer -->
-            <details id="raw-json-details" class="json-disclosure mt-5 border-t border-oxblood-line pt-3.5">
-              <summary class="rounded text-xs font-medium text-parchment/75 transition-colors hover:text-parchment focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parchment/60">
+            <details id="raw-json-details" class="json-disclosure tonal-group px-4 py-3">
+              <summary class="rounded text-xs font-semibold text-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine">
                 <span>Raw JSON (Request &amp; Response)</span>
               </summary>
-              <div class="mt-3.5 space-y-3">
+              <div class="mt-3 space-y-3 border-t border-black/[0.06] pt-3">
                 <div class="flex items-center justify-end">
                   <button
                     id="copy-json-btn"
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-oxblood-line bg-parchment/5 px-3 py-1 text-[11px] font-medium text-parchment/85 transition-colors hover:bg-parchment/15 hover:text-parchment focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parchment/60"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-secondary shadow-sm ring-1 ring-black/[0.06] transition-colors hover:text-wine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
                   >
                     <i data-lucide="copy" class="h-3 w-3" aria-hidden="true"></i>
                     <span id="copy-json-label">Salin JSON</span>
@@ -896,111 +872,108 @@
                 </div>
                 <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div class="min-w-0">
-                    <div class="mb-1.5 font-mono text-[10.5px] text-parchment/60">Request Payload</div>
-                    <pre id="raw-request-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-oxblood-line bg-black/25 p-3 font-mono text-[11px] leading-relaxed text-parchment/90"></pre>
+                    <div class="mb-1.5 font-mono text-[10.5px] font-medium text-muted">Request Payload</div>
+                    <pre id="raw-request-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-black/[0.06] bg-white/90 p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
                   </div>
                   <div class="min-w-0">
-                    <div class="mb-1.5 font-mono text-[10.5px] text-parchment/60">Response Payload</div>
-                    <pre id="raw-response-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-oxblood-line bg-black/25 p-3 font-mono text-[11px] leading-relaxed text-parchment/90"></pre>
+                    <div class="mb-1.5 font-mono text-[10.5px] font-medium text-muted">Response Payload</div>
+                    <pre id="raw-response-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-black/[0.06] bg-white/90 p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
                   </div>
                 </div>
               </div>
             </details>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
 
-    <!-- Band 3: Full-Width Editorial SQLite Tasting Ledger -->
-    <section aria-labelledby="history-heading" class="crosshair mt-10 border-t border-hairline pt-7">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div class="flex items-baseline gap-2.5">
-            <span class="font-mono text-[11px] text-wine">03</span>
-            <h2 id="history-heading" class="font-sans text-[22px] font-semibold leading-tight tracking-[-0.025em] text-ink">
+      <!-- Bottom Glass Panel: Full-Width SQLite History & Stats -->
+      <section aria-labelledby="history-heading" class="glass-surface p-5 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="history-heading" class="text-[16px] font-semibold tracking-[-0.02em] text-ink">
               Riwayat Prediksi Database
             </h2>
+            <p class="mt-0.5 text-xs text-muted">Pilih baris untuk memuat parameter, grafik profil, dan analisis lengkap ke panel atas.</p>
           </div>
-          <p class="mt-0.5 text-xs text-muted">Klik baris mana saja untuk memuat ulang profil kimia, analisis lengkap, dan JSON ke panel atas.</p>
+
+          <button
+            id="refresh-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full bg-black/[0.045] px-3.5 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-wine/10 hover:text-wine disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+          >
+            <span id="refresh-icon" class="inline-flex" aria-hidden="true"><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i></span>
+            <span>Refresh</span>
+          </button>
         </div>
 
-        <button
-          id="refresh-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3.5 py-1.5 text-xs font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
-        >
-          <span id="refresh-icon" class="inline-flex" aria-hidden="true"><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i></span>
-          <span>Refresh</span>
-        </button>
-      </div>
-
-      <!-- Hairline 4-Column Stats Strip (GET /stats) -->
-      <div id="stats-strip" class="mb-5 border-y border-hairline bg-paper/70 px-4 py-3.5 rounded-xl">
-        <div class="grid grid-cols-2 gap-y-3 sm:grid-cols-4 sm:divide-x sm:divide-divider tabular-nums">
-          <div class="sm:pr-4">
-            <span class="block font-mono text-[11px] text-muted">Total Tercatat</span>
-            <span id="stats-total" class="mt-1 block font-sans text-[24px] font-semibold leading-none tracking-[-0.02em] text-ink">0</span>
+        <!-- Material 3 Tonal Stats Strip -->
+        <div id="stats-strip" class="tonal-group mb-4 px-4 py-3">
+          <div class="grid grid-cols-2 gap-y-2.5 sm:grid-cols-4 sm:divide-x sm:divide-black/[0.06] tabular-nums">
+            <div class="sm:pr-4">
+              <span class="block text-[11px] font-medium text-muted">Total Tercatat</span>
+              <span id="stats-total" class="mt-0.5 block text-[22px] font-bold leading-tight tracking-[-0.025em] text-ink">0</span>
+            </div>
+            <div class="sm:px-4">
+              <span class="block text-[11px] font-medium text-muted">High</span>
+              <span id="stats-high" class="mt-0.5 block text-[22px] font-bold leading-tight tracking-[-0.025em] text-emerald-700">0</span>
+            </div>
+            <div class="sm:px-4">
+              <span class="block text-[11px] font-medium text-muted">Medium</span>
+              <span id="stats-medium" class="mt-0.5 block text-[22px] font-bold leading-tight tracking-[-0.025em] text-amber-700">0</span>
+            </div>
+            <div class="sm:pl-4">
+              <span class="block text-[11px] font-medium text-muted">Low</span>
+              <span id="stats-low" class="mt-0.5 block text-[22px] font-bold leading-tight tracking-[-0.025em] text-wine">0</span>
+            </div>
           </div>
-          <div class="sm:px-4">
-            <span class="block font-mono text-[11px] text-muted">High</span>
-            <span id="stats-high" class="mt-1 block font-sans text-[24px] font-semibold leading-none tracking-[-0.02em] text-emerald-800">0</span>
-          </div>
-          <div class="sm:px-4">
-            <span class="block font-mono text-[11px] text-muted">Medium</span>
-            <span id="stats-medium" class="mt-1 block font-sans text-[24px] font-semibold leading-none tracking-[-0.02em] text-amber-800">0</span>
-          </div>
-          <div class="sm:pl-4">
-            <span class="block font-mono text-[11px] text-muted">Low</span>
-            <span id="stats-low" class="mt-1 block font-sans text-[24px] font-semibold leading-none tracking-[-0.02em] text-wine">0</span>
+          <div
+            class="mt-3 flex h-1 w-full overflow-hidden rounded-full bg-black/[0.07]"
+            role="img"
+            id="stats-bar"
+            aria-label="Distribusi kualitas prediksi: belum ada data"
+          >
+            <div id="stats-bar-high" class="bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            <div id="stats-bar-medium" class="bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="stats-bar-low" class="bg-wine transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
+
         <div
-          class="mt-3.5 flex h-[2px] w-full overflow-hidden rounded-full bg-well"
-          role="img"
-          id="stats-bar"
-          aria-label="Distribusi kualitas prediksi: belum ada data"
+          id="history-alert"
+          role="alert"
+          class="mb-4 hidden rounded-2xl border border-amber-200/80 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900"
+        ></div>
+
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="history-heading"
+          class="table-wrapper"
         >
-          <div id="stats-bar-high" class="bg-emerald-700 transition-all duration-300" style="width: 0%"></div>
-          <div id="stats-bar-medium" class="bg-amber-600 transition-all duration-300" style="width: 0%"></div>
-          <div id="stats-bar-low" class="bg-wine transition-all duration-300" style="width: 0%"></div>
+          <table class="history-table">
+            <caption class="visually-hidden">Daftar riwayat prediksi kualitas wine dari database SQLite</caption>
+            <thead>
+              <tr>
+                <th scope="col" style="width: 60px;">ID</th>
+                <th scope="col" style="width: 126px;">Waktu</th>
+                <th scope="col" style="width: 196px;">Alc / pH / VA</th>
+                <th scope="col" style="width: 96px;">Prediksi</th>
+                <th scope="col" style="width: 96px;">Confidence</th>
+                <th scope="col">Analisis AI</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="6" class="py-8 text-center text-xs text-muted">
+                  Memuat riwayat prediksi...
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-
-      <div
-        id="history-alert"
-        role="alert"
-        class="mb-4 hidden rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-900"
-      ></div>
-
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="history-heading"
-        class="table-wrapper"
-      >
-        <table class="history-table">
-          <caption class="visually-hidden">Daftar riwayat prediksi kualitas wine dari database SQLite</caption>
-          <thead>
-            <tr>
-              <th scope="col" style="width: 60px;">ID</th>
-              <th scope="col" style="width: 124px;">Waktu</th>
-              <th scope="col" style="width: 196px;">Alc / pH / VA</th>
-              <th scope="col" style="width: 96px;">Prediksi</th>
-              <th scope="col" style="width: 96px;">Confidence</th>
-              <th scope="col">Analisis AI</th>
-            </tr>
-          </thead>
-          <tbody id="history-tbody">
-            <tr>
-              <td colspan="6" class="py-8 text-center text-xs text-muted">
-                Memuat riwayat prediksi...
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script>
     (() => {
@@ -1009,7 +982,7 @@
       const API_BASE = 'http://127.0.0.1:8000';
       const HISTORY_LIMIT = 20;
 
-      // Grouped physicochemical features synchronized with PRD.md §3.2 Pydantic v2 bounds
+      // Grouped physicochemical parameters synchronized with PRD.md §3.2 Pydantic v2 bounds
       const PARAMETER_GROUPS = [
         {
           title: 'Keasaman',
@@ -1034,14 +1007,13 @@
           fields: [
             { key: 'residual_sugar', label: 'Gula Residu', unit: 'g/dm³', min: 0.1, max: 50, step: 0.1, sliderMin: 0.9, sliderMax: 15, value: 2.2 },
             { key: 'density', label: 'Densitas', unit: 'g/cm³', min: 0.98, max: 1.05, step: 0.0001, sliderMin: 0.99, sliderMax: 1.004, value: 0.9968 },
-            { key: 'alcohol', label: 'Kadar Alkohol', unit: '% vol', min: 5, max: 20, step: 0.1, sliderMin: 8.4, sliderMax: 15, value: 10.6, fullSpan: true },
+            { key: 'alcohol', label: 'Kadar Alkohol', unit: '% vol', min: 5, max: 20, step: 0.1, sliderMin: 8.4, sliderMax: 15, value: 10.6 },
           ],
         },
       ];
 
       const PARAMETERS = PARAMETER_GROUPS.flatMap((group) => group.fields);
 
-      // 6 key physicochemical axes driving UCI Red Wine quality classification
       const RADAR_AXES = [
         { key: 'alcohol', label: 'Alkohol', min: 8.4, max: 14.5 },
         { key: 'sulphates', label: 'Sulfat', min: 0.33, max: 1.3 },
@@ -1051,7 +1023,6 @@
         { key: 'volatile_acidity', label: 'Volatil', min: 0.12, max: 1.2 },
       ];
 
-      // UCI Red Wine representative profiles verified against wine_model.pkl
       const PRESETS = {
         high: {
           fixed_acidity: 8.5,
@@ -1094,23 +1065,22 @@
         },
       };
 
+      const PRESET_INDEX = { high: 0, medium: 1, low: 2 };
+
       const LABEL_STYLES = {
         High: {
-          plaqueBadge: 'bg-emerald-400/15 text-emerald-200 border border-emerald-300/30',
-          tableBadge: 'bg-emerald-50 text-emerald-900',
-          barClass: 'bg-emerald-300',
+          badgeClass: 'bg-emerald-600/12 text-emerald-800',
+          barClass: 'bg-emerald-600',
           verdict: 'Kualitas Tinggi',
         },
         Medium: {
-          plaqueBadge: 'bg-amber-300/15 text-amber-200 border border-amber-200/30',
-          tableBadge: 'bg-amber-50 text-amber-900',
-          barClass: 'bg-amber-300',
+          badgeClass: 'bg-amber-500/15 text-amber-900',
+          barClass: 'bg-amber-500',
           verdict: 'Kualitas Sedang',
         },
         Low: {
-          plaqueBadge: 'bg-rose-400/20 text-rose-200 border border-rose-300/35',
-          tableBadge: 'bg-wine-tint text-wine',
-          barClass: 'bg-rose-300',
+          badgeClass: 'bg-wine/12 text-wine',
+          barClass: 'bg-wine',
           verdict: 'Kualitas Rendah',
         },
       };
@@ -1129,16 +1099,15 @@
         statusPill: document.getElementById('status-pill'),
         statusDot: document.getElementById('status-dot'),
         statusText: document.getElementById('status-text'),
+        presetSegmented: document.getElementById('preset-segmented'),
+        presetButtons: [...document.querySelectorAll('.preset-seg')],
         fieldsContainer: document.getElementById('fields-container'),
         form: document.getElementById('predict-form'),
         formAlert: document.getElementById('form-alert'),
         submitBtn: document.getElementById('submit-btn'),
         submitSpinner: document.getElementById('submit-spinner'),
-        submitLabelPrimary: document.getElementById('submit-label-primary'),
-        submitLabelAlt: document.getElementById('submit-label-alt'),
-        submitDot: document.getElementById('submit-dot'),
-        submitArrow: document.getElementById('submit-arrow'),
-        presetButtons: [...document.querySelectorAll('.preset-pill')],
+        submitLabel: document.getElementById('submit-label'),
+        submitIcon: document.getElementById('submit-icon'),
         resultMeta: document.getElementById('result-meta'),
         resultEmpty: document.getElementById('result-empty'),
         resultContent: document.getElementById('result-content'),
@@ -1300,7 +1269,6 @@
       }
 
       function initRadarGeometry() {
-        // 3 concentric hexagonal rings + 6 spoke lines
         for (const ring of [0.35, 0.68, 1]) {
           const poly = document.createElementNS(SVG_NS, 'polygon');
           const pts = RADAR_AXES.map((_, idx) => radarPoint(idx, ring).map((n) => n.toFixed(1)).join(',')).join(' ');
@@ -1341,8 +1309,10 @@
           const dot = document.createElementNS(SVG_NS, 'circle');
           dot.setAttribute('cx', x.toFixed(1));
           dot.setAttribute('cy', y.toFixed(1));
-          dot.setAttribute('r', '2.5');
-          dot.setAttribute('fill', '#FAF4E8');
+          dot.setAttribute('r', '2.8');
+          dot.setAttribute('fill', '#6D1D3A');
+          dot.setAttribute('stroke', '#FFFFFF');
+          dot.setAttribute('stroke-width', '1.2');
           dotsFrag.append(dot);
         }
         els.radarDots.replaceChildren(dotsFrag);
@@ -1401,9 +1371,9 @@
           ? input.matches(':user-invalid')
           : input.classList.contains('user-invalid-fallback');
 
-        const cell = input.closest('.assay-cell');
-        if (cell && !supportsUserInvalid) {
-          cell.classList.toggle('cell-invalid-fallback', isInvalid);
+        const row = input.closest('.param-row');
+        if (row && !supportsUserInvalid) {
+          row.classList.toggle('row-invalid-fallback', isInvalid);
         }
 
         if (isInvalid) {
@@ -1429,35 +1399,47 @@
       function buildParameterInputs() {
         const fragment = document.createDocumentFragment();
 
-        PARAMETER_GROUPS.forEach((group, groupIdx) => {
+        for (const group of PARAMETER_GROUPS) {
           const fieldset = document.createElement('fieldset');
-          fieldset.className = groupIdx > 0 ? 'border-t border-divider pt-3.5' : '';
+          fieldset.className = 'space-y-1.5';
 
           const legend = document.createElement('legend');
-          legend.className = 'mb-2 pr-2.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted';
+          legend.className = 'px-1 text-[11px] font-semibold tracking-wide text-muted';
           legend.textContent = group.title;
           fieldset.append(legend);
 
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-1 gap-2.5 sm:grid-cols-2';
+          const list = document.createElement('div');
+          list.className = 'tonal-group divide-y divide-black/[0.055]';
 
           for (const param of group.fields) {
-            const wrapper = document.createElement('div');
-            wrapper.className = param.fullSpan ? 'sm:col-span-2' : '';
+            const row = document.createElement('div');
+            row.className = 'param-row';
 
-            const cell = document.createElement('div');
-            cell.className = 'assay-cell';
-
-            const topRow = document.createElement('div');
-            topRow.className = 'flex items-baseline justify-between gap-2';
+            const grid = document.createElement('div');
+            grid.className = 'param-row-grid';
 
             const label = document.createElement('label');
             label.htmlFor = `input-${param.key}`;
-            label.className = 'text-xs font-medium text-secondary';
+            label.className = 'param-label text-xs font-medium text-ink';
             label.textContent = param.label;
 
-            const numWrap = document.createElement('div');
-            numWrap.className = 'param-num-wrap';
+            const sliderWrap = document.createElement('div');
+            sliderWrap.className = 'param-slider-col';
+
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.id = `slider-${param.key}`;
+            slider.min = String(param.sliderMin);
+            slider.max = String(param.sliderMax);
+            slider.step = String(param.step);
+            slider.value = String(param.value);
+            slider.className = 'mac-slider';
+            slider.setAttribute('aria-label', `Slider ${param.label}`);
+            syncSliderStyle(slider, param.unit);
+            sliderWrap.append(slider);
+
+            const valueCol = document.createElement('div');
+            valueCol.className = 'param-value-col';
 
             const input = document.createElement('input');
             input.type = 'number';
@@ -1478,20 +1460,8 @@
             unit.setAttribute('aria-hidden', 'true');
             unit.textContent = param.unit;
 
-            numWrap.append(input, unit);
-            topRow.append(label, numWrap);
-
-            // Synchronized native range slider scoped to typical UCI Wine range for smooth dragging
-            const slider = document.createElement('input');
-            slider.type = 'range';
-            slider.id = `slider-${param.key}`;
-            slider.min = String(param.sliderMin);
-            slider.max = String(param.sliderMax);
-            slider.step = String(param.step);
-            slider.value = String(param.value);
-            slider.className = 'assay-slider';
-            slider.setAttribute('aria-label', `Slider ${param.label}`);
-            syncSliderStyle(slider, param.unit);
+            valueCol.append(input, unit);
+            grid.append(label, sliderWrap, valueCol);
 
             slider.addEventListener('input', () => {
               input.value = slider.value;
@@ -1515,8 +1485,6 @@
               renderRadar(readFormPayload());
             });
 
-            cell.append(topRow, slider);
-
             const errorMsg = document.createElement('div');
             errorMsg.id = `error-${param.key}`;
             errorMsg.className = 'field-error';
@@ -1531,13 +1499,13 @@
             errorText.textContent = `Isi nilai ${param.min}–${param.max} ${param.unit}.`;
 
             errorMsg.append(errorIcon, errorText);
-            wrapper.append(cell, errorMsg);
-            grid.append(wrapper);
+            row.append(grid, errorMsg);
+            list.append(row);
           }
 
-          fieldset.append(grid);
+          fieldset.append(list);
           fragment.append(fieldset);
-        });
+        }
 
         els.fieldsContainer.replaceChildren(fragment);
       }
@@ -1616,39 +1584,38 @@
         }, true);
       }
 
-      // Subtle Lusion-inspired magnetic pointer pull on desktop fine pointers only
-      function wireMagneticButton(button) {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        button.addEventListener('pointermove', (event) => {
-          if (prefersReducedMotion.matches || button.disabled) return;
-          const rect = button.getBoundingClientRect();
-          const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-          const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-          button.style.transform = `translate3d(${(dx * 3).toFixed(2)}px, ${(dy * 2.5).toFixed(2)}px, 0)`;
-        });
-        button.addEventListener('pointerleave', () => {
-          button.style.transform = '';
-        });
-      }
-
       // --- Pure DOM Render Functions ---
       function renderStatus(isOnline) {
         if (isOnline) {
-          els.statusDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-600';
+          els.statusDot.className = 'h-2 w-2 rounded-full bg-emerald-500';
           els.statusText.textContent = 'Online';
-          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-emerald-900 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
+          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-600/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
         } else {
-          els.statusDot.className = 'h-1.5 w-1.5 rounded-full bg-red-600';
+          els.statusDot.className = 'h-2 w-2 rounded-full bg-red-600';
           els.statusText.textContent = 'Offline — jalankan uvicorn app:app --reload';
-          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-red-900 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
+          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full bg-red-600/10 px-3 py-1 text-xs font-medium text-red-900 transition-colors hover:bg-red-600/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
         }
       }
 
       function setActivePreset(presetKey) {
         state.activePreset = presetKey;
+        const hasActive = presetKey !== null && presetKey in PRESET_INDEX;
+        els.presetSegmented.dataset.hasActive = String(hasActive);
+        if (hasActive) {
+          els.presetSegmented.style.setProperty('--seg-index', String(PRESET_INDEX[presetKey]));
+        }
         for (const btn of els.presetButtons) {
           btn.setAttribute('aria-pressed', String(btn.dataset.preset === presetKey));
         }
+      }
+
+      function matchPresetKey(payload) {
+        for (const [key, preset] of Object.entries(PRESETS)) {
+          if (PARAMETERS.every((p) => Number(payload[p.key]) === preset[p.key])) {
+            return key;
+          }
+        }
+        return null;
       }
 
       function populateInputsFromPayload(payload, presetKey = null) {
@@ -1660,7 +1627,7 @@
           input.value = String(val);
           input.setCustomValidity('');
           input.classList.remove('user-invalid-fallback');
-          input.closest('.assay-cell')?.classList.remove('cell-invalid-fallback');
+          input.closest('.param-row')?.classList.remove('row-invalid-fallback');
           dirtyMap.delete(input);
           if (slider && Number.isFinite(val)) {
             slider.value = String(Math.max(param.sliderMin, Math.min(param.sliderMax, val)));
@@ -1673,7 +1640,7 @@
           if (input) syncFieldAria(input);
         }
         renderFormAlert('');
-        setActivePreset(presetKey);
+        setActivePreset(presetKey ?? matchPresetKey(payload));
         renderRadar(readFormPayload());
       }
 
@@ -1706,13 +1673,9 @@
       function setSubmitting(isBusy) {
         els.submitBtn.disabled = isBusy;
         els.submitBtn.setAttribute('aria-busy', String(isBusy));
-        const label = isBusy ? 'Menjalankan inferensi...' : 'Prediksi Kualitas';
-        els.submitLabelPrimary.textContent = label;
-        els.submitLabelAlt.textContent = label;
+        els.submitLabel.textContent = isBusy ? 'Menjalankan inferensi...' : 'Prediksi Kualitas';
         els.submitSpinner.classList.toggle('hidden', !isBusy);
-        els.submitDot.classList.toggle('hidden', isBusy);
-        els.submitArrow.classList.toggle('hidden', isBusy);
-        if (isBusy) els.submitBtn.style.transform = '';
+        els.submitIcon.classList.toggle('hidden', isBusy);
       }
 
       function setRefreshing(isBusy) {
@@ -1730,7 +1693,7 @@
 
         const startVal = state.displayedConfidence;
         const startTime = performance.now();
-        const duration = 480;
+        const duration = 380;
 
         const tick = (now) => {
           const progress = Math.min(1, (now - startTime) / duration);
@@ -1747,11 +1710,11 @@
 
       function createQualityBadge(label) {
         const style = LABEL_STYLES[label] || {
-          tableBadge: 'bg-well text-ink',
+          badgeClass: 'bg-black/[0.06] text-ink',
           verdict: label || '—',
         };
         const span = document.createElement('span');
-        span.className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium ${style.tableBadge}`;
+        span.className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${style.badgeClass}`;
         span.textContent = label || '—';
         return span;
       }
@@ -1759,8 +1722,8 @@
       function renderResult(responseData, requestPayload, { sourceLabel = 'Inferensi terbaru' } = {}) {
         const label = responseData.predicted_label || 'Medium';
         const style = LABEL_STYLES[label] || {
-          plaqueBadge: 'bg-parchment/15 text-parchment',
-          barClass: 'bg-parchment',
+          badgeClass: 'bg-black/[0.06] text-ink',
+          barClass: 'bg-wine',
           verdict: label,
         };
         const pct = normalizeConfidencePct(responseData.confidence);
@@ -1771,7 +1734,7 @@
         els.aiSection.classList.remove('hidden');
 
         els.resultMeta.textContent = `#${responseData.id ?? '—'} · ${formatTimestamp(responseData.created_at)} · ${sourceLabel}`;
-        els.qualityBadge.className = `inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide ${style.plaqueBadge}`;
+        els.qualityBadge.className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.badgeClass}`;
         els.qualityBadge.textContent = label;
         els.qualityVerdict.textContent = style.verdict;
 
@@ -1785,8 +1748,8 @@
         const isLocalFallback = explanationText.startsWith('Ringkasan lokal');
         els.aiSourceBadge.textContent = isLocalFallback ? 'Fallback Lokal' : 'Gemini 3.5 Flash Lite';
         els.aiSourceBadge.className = isLocalFallback
-          ? 'inline-flex items-center rounded-full border border-oxblood-line bg-parchment/5 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-parchment/75'
-          : 'inline-flex items-center rounded-full border border-[#EBC5D3]/40 bg-[#EBC5D3]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#FAF4E8]';
+          ? 'inline-flex items-center rounded-full bg-black/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-secondary'
+          : 'inline-flex items-center rounded-full bg-wine/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-wine';
         els.aiExplanation.textContent = explanationText;
 
         const formattedRequest = requestPayload ?? {};
@@ -1814,7 +1777,7 @@
         const medium = Number(byLabel.Medium) || 0;
         const low = Number(byLabel.Low) || 0;
 
-        els.mastheadCount.textContent = `${total} log SQLite`;
+        els.mastheadCount.textContent = `${total} log`;
         els.statsTotal.textContent = String(total);
         els.statsHigh.textContent = String(high);
         els.statsMedium.textContent = String(medium);
@@ -1866,7 +1829,7 @@
           thId.scope = 'row';
           const inspectBtn = document.createElement('button');
           inspectBtn.type = 'button';
-          inspectBtn.className = 'font-mono text-xs font-medium text-wine underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine rounded';
+          inspectBtn.className = 'font-mono text-xs font-semibold text-wine underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine rounded';
           inspectBtn.textContent = `#${item.id}`;
           inspectBtn.setAttribute('aria-label', `Lihat detail prediksi #${item.id}`);
           thId.append(inspectBtn);
@@ -1886,7 +1849,7 @@
           tdPred.append(createQualityBadge(item.predicted_label));
 
           const tdConf = document.createElement('td');
-          tdConf.className = 'font-mono text-xs font-medium text-ink whitespace-nowrap tabular-nums';
+          tdConf.className = 'font-mono text-xs font-semibold text-ink whitespace-nowrap tabular-nums';
           tdConf.textContent = `${pctFormatter.format(normalizeConfidencePct(item.confidence))}%`;
 
           // Full untruncated text stays in DOM; CSS handles visual ellipsis
@@ -2032,7 +1995,6 @@
       initRadarGeometry();
       buildParameterInputs();
       wireValidationSync();
-      wireMagneticButton(els.submitBtn);
       applyPreset('medium');
 
       for (const btn of els.presetButtons) {
