@@ -14,7 +14,7 @@ python train.py
 python -m uvicorn app:app --reload
 ```
 
-Di Windows PowerShell, aktifkan lingkungan dengan `.venv\Scripts\Activate.ps1`. Model hasil pelatihan juga disertakan sehingga langkah `python train.py` dapat dilewati saat demo. Untuk memakai Gemini, salin `.env.example` menjadi `.env`, isi `GEMINI_API_KEY` di komputer sendiri, lalu restart API. Tanpa kunci atau saat layanan gagal, penjelasan diawali **Ringkasan lokal**. Batas waktu total panggilan Gemini lima detik.
+Di Windows PowerShell, aktifkan lingkungan dengan `.venv\Scripts\Activate.ps1`. Model hasil pelatihan juga disertakan sehingga langkah `python train.py` dapat dilewati saat demo. Untuk memakai Gemini, salin `.env.example` menjadi `.env`, isi `GEMINI_API_KEY` di komputer sendiri, lalu restart API. Tanpa kunci atau saat layanan gagal, penjelasan diawali **Ringkasan lokal**. Batas waktu total panggilan Gemini 10 detik.
 
 Buka [Swagger UI](http://127.0.0.1:8000/docs). Untuk dashboard, jalankan perintah berikut di terminal kedua dari folder proyek dan buka [dashboard lokal](http://127.0.0.1:5500).
 
