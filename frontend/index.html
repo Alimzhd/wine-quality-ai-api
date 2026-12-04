@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VinoSense AI — Prediksi Kualitas Wine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            surface: '#FFFFFF',
+            well: '#F3EFE9',
+            hairline: '#E6E1D9',
+            divider: '#EFECE6',
+            ink: '#181416',
+            secondary: '#595255',
+            muted: '#6D6669',
+            wine: {
+              DEFAULT: '#6D1D3A',
+              hover: '#56152D',
+              active: '#420F22',
+              tint: '#F8EEF2',
+              border: '#E4C8D2',
+            },
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAF9F6;
+      color: #181416;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Flat architectural panel: depth via crisp warm hairline, zero blurry SaaS shadow */
+    .panel {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E1D9;
+      border-radius: 16px;
+    }
+
+    /* Precision laboratory numeric control with integrated right-aligned unit */
+    .input-shell {
+      display: flex;
+      align-items: center;
+      height: 2.1875rem;
+      border-radius: 8px;
+      border: 1px solid #E2DCD3;
+      background-color: #FCFBF9;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .input-shell:hover {
+      border-color: #C9C0B4;
+      background-color: #FFFFFF;
+    }
+
+    .input-shell:focus-within {
+      border-color: #6D1D3A;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(109, 29, 58, 0.1);
+    }
+
+    .param-input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0 0.5rem 0 0.7rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #181416;
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .param-input::-webkit-outer-spin-button,
+    .param-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .param-input:focus {
+      outline: none;
+    }
+
+    .param-unit {
+      flex-shrink: 0;
+      padding-right: 0.65rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.6875rem;
+      color: #787074;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Post-interaction validation using :user-invalid with :is() fallback guard */
+    .field-error {
+      display: none;
+      margin-top: 0.3rem;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: #A61C1C;
+    }
+
+    .input-shell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)),
+    .input-shell.shell-invalid-fallback {
+      border-color: #B42318;
+      background-color: #FEF5F4;
+      box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.08);
+    }
+
+    .input-shell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)) + .field-error,
+    .input-shell.shell-invalid-fallback + .field-error {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+
+    /* Segmented preset selector (Linear / Apple-inspired recessed track) */
+    .segmented-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: 10px;
+      background-color: #F3EFE9;
+      border: 1px solid #EAE5DC;
+    }
+
+    .preset-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-radius: 7px;
+      padding: 0.4rem 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #595255;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+
+    @media (min-width: 420px) {
+      .preset-tab {
+        padding: 0.42rem 0.5rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    .preset-tab:hover {
+      color: #181416;
+    }
+
+    .preset-tab[aria-pressed="true"] {
+      background-color: #FFFFFF;
+      color: #6D1D3A;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(24, 20, 22, 0.06), 0 0 0 1px rgba(24, 20, 22, 0.04);
+    }
+
+    .preset-tab:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: 1px;
+    }
+
+    /* Accessible visually-hidden utility for live region and table caption */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Native <details> disclosure for Raw JSON viewer */
+    details.json-disclosure > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details.json-disclosure > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.json-disclosure > summary::before {
+      content: "";
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    details.json-disclosure[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    details.json-disclosure::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details.json-disclosure:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.json-disclosure > summary::before {
+        transition: rotate 180ms ease;
+      }
+
+      details.json-disclosure::details-content {
+        transition: block-size 240ms ease-in-out, content-visibility 240ms ease-in-out, display 240ms ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+
+      .confidence-fill {
+        transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .spin-active {
+        animation: spin 750ms linear infinite;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Minimalist flat history table with container-query responsive stacking */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(440px, 56vh);
+      container-type: inline-size;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    table.history-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      --label-2: "Waktu";
+      --label-3: "Alc / pH / VA";
+      --label-4: "Prediksi";
+      --label-5: "Confidence";
+      --label-6: "Analisis AI";
+    }
+
+    table.history-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.history-table thead th {
+      background-color: #FFFFFF;
+      color: #6D6669;
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-align: left;
+      padding: 0.6rem 0.625rem;
+      border-bottom: 1px solid #E6E1D9;
+      white-space: nowrap;
+    }
+
+    table.history-table tbody th,
+    table.history-table tbody td {
+      padding: 0.72rem 0.625rem;
+      border-bottom: 1px solid #F1EDE7;
+      font-size: 0.8125rem;
+      vertical-align: middle;
+    }
+
+    table.history-table tbody tr:last-child th,
+    table.history-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.history-table tbody tr[data-log-id] {
+      cursor: pointer;
+      transition: background-color 110ms ease;
+    }
+
+    table.history-table tbody tr[data-log-id]:hover {
+      background-color: #FAF8F4;
+    }
+
+    table.history-table tbody tr[data-selected="true"] {
+      background-color: #FAF3F6;
+    }
+
+    table.history-table tbody tr[data-selected="true"] th:first-child {
+      box-shadow: inset 2px 0 0 #6D1D3A;
+    }
+
+    table.history-table tbody th {
+      font-weight: 500;
+      text-align: left;
+      background-color: inherit;
+    }
+
+    /* Visual-only single-line truncation: full text stays intact in DOM for copy, find, and AT */
+    .ai-excerpt {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #595255;
+    }
+
+    @container (width < 580px) {
+      table.history-table,
+      table.history-table thead,
+      table.history-table tbody,
+      table.history-table tr,
+      table.history-table th,
+      table.history-table td {
+        display: block;
+      }
+
+      table.history-table {
+        table-layout: auto;
+      }
+
+      table.history-table thead {
+        display: none;
+      }
+
+      table.history-table tbody tr[data-log-id] {
+        margin-block-end: 0.65rem;
+        border: 1px solid #EAE5DC;
+        border-radius: 10px;
+        background-color: #FFFFFF;
+        overflow: hidden;
+      }
+
+      table.history-table tbody tr[data-log-id]:last-child {
+        margin-block-end: 0;
+      }
+
+      table.history-table tbody tr[data-selected="true"] {
+        border-color: #DFC1CC;
+        background-color: #FAF3F6;
+      }
+
+      table.history-table tbody tr[data-selected="true"] th:first-child {
+        box-shadow: none;
+      }
+
+      table.history-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        background-color: #FAF9F6;
+        border-bottom: 1px solid #EFECE6;
+        padding: 0.5rem 0.75rem;
+      }
+
+      table.history-table tbody tr[data-selected="true"] th {
+        background-color: #F6E9EE;
+      }
+
+      table.history-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.45rem 0.75rem;
+        border-bottom: 1px solid #F5F2EC;
+      }
+
+      table.history-table tbody td::before {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: #6D6669;
+        flex-shrink: 0;
+      }
+
+      table.history-table tbody td:nth-child(2)::before { content: var(--label-2); }
+      table.history-table tbody td:nth-child(3)::before { content: var(--label-3); }
+      table.history-table tbody td:nth-child(4)::before { content: var(--label-4); }
+      table.history-table tbody td:nth-child(5)::before { content: var(--label-5); }
+      table.history-table tbody td:nth-child(6) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+      }
+      table.history-table tbody td:nth-child(6)::before { content: var(--label-6); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink">
+  <!-- Panel 1: Full-Bleed Architectural Hairline Top Bar -->
+  <header class="sticky top-0 z-20 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Minimal 2-stroke geometric wine vessel mark -->
+        <svg class="h-5 w-5 shrink-0 text-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 3h9l-.9 6.2a4.6 4.6 0 0 1-9.2 0L7.5 3Z" />
+          <path d="M12 13.8V21M8.5 21h7" />
+        </svg>
+        <h1 class="text-[15px] leading-snug tracking-tight">
+          <span class="font-serif text-[19px] font-medium tracking-[-0.02em] text-ink">VinoSense AI</span>
+          <span class="mx-1.5 text-hairline" aria-hidden="true">/</span>
+          <span class="font-normal text-secondary">Prediksi Kualitas Wine</span>
+        </h1>
+      </div>
+
+      <button
+        id="status-pill"
+        type="button"
+        title="Klik untuk cek ulang koneksi FastAPI"
+        class="inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-secondary transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+      >
+        <span id="status-dot" class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+        <span id="status-text">Memeriksa backend...</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 lg:px-8 lg:py-5">
+    <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+      <!-- Panel 2: Left Panel — Parameter Input & Quick Presets -->
+      <section aria-labelledby="input-panel-heading" class="panel p-5 lg:col-span-5">
+        <div class="mb-3.5 flex items-baseline justify-between gap-2">
+          <h2 id="input-panel-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
+            Parameter Kimia Wine
+          </h2>
+          <span class="font-mono text-[11px] text-muted">11 fitur · UCI</span>
+        </div>
+
+        <!-- Precision 3-Segment Preset Selector -->
+        <div class="segmented-track mb-4" role="group" aria-label="Preset sampel uji">
+          <button type="button" data-preset="high" class="preset-tab">Sampel High</button>
+          <button type="button" data-preset="medium" class="preset-tab">Sampel Medium</button>
+          <button type="button" data-preset="low" class="preset-tab">Sampel Low</button>
+        </div>
+
+        <form id="predict-form" class="space-y-4">
+          <div id="fields-container" class="space-y-3"></div>
+
+          <div
+            id="form-alert"
+            role="alert"
+            class="hidden rounded-lg border border-red-200 bg-red-50/80 px-3.5 py-2.5 text-xs leading-relaxed text-red-900"
+          ></div>
+
+          <div class="border-t border-divider pt-3.5">
+            <button
+              id="submit-btn"
+              type="submit"
+              class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[10px] bg-wine px-4 text-sm font-medium text-white transition-colors hover:bg-wine-hover active:bg-wine-active disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2"
+            >
+              <span id="submit-spinner" class="hidden h-3.5 w-3.5 rounded-full border-[1.75px] border-white/30 border-t-white spin-active" aria-hidden="true"></span>
+              <span id="submit-label">Prediksi Kualitas</span>
+              <span id="submit-icon" class="inline-flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel 3: Right Panel — Prediction Output & SQLite Log History -->
+      <div class="space-y-6 lg:col-span-7">
+        <!-- 3A. Prediction Result Inspector -->
+        <section aria-labelledby="result-heading" class="panel p-5 sm:p-6">
+          <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="result-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
+              Hasil Prediksi
+            </h2>
+            <span id="result-meta" class="font-mono text-[11px] text-muted tabular-nums">Belum ada inferensi</span>
+          </div>
+
+          <!-- Minimalist Empty State -->
+          <div id="result-empty" class="border-t border-divider py-7">
+            <p class="font-serif text-[22px] leading-snug tracking-[-0.015em] text-ink">
+              Siap menganalisis sampel wine.
+            </p>
+            <p class="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-muted">
+              Pilih preset pada panel Parameter Kimia Wine atau sesuaikan nilai fisikokimia, lalu jalankan <span class="font-medium text-ink">Prediksi Kualitas</span>.
+            </p>
+          </div>
+
+          <!-- Active Prediction Content -->
+          <div id="result-content" class="hidden">
+            <!-- Hero Verdict & Tabular Confidence Readout -->
+            <div class="grid grid-cols-1 gap-5 border-t border-divider pt-5 sm:grid-cols-12 sm:items-end">
+              <div class="sm:col-span-7">
+                <div class="mb-2 flex items-center gap-2">
+                  <span
+                    id="quality-badge"
+                    class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wide"
+                  ></span>
+                </div>
+                <p id="quality-verdict" class="font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-[36px]"></p>
+              </div>
+
+              <div class="sm:col-span-5 sm:text-right">
+                <span class="block text-[11px] font-medium text-muted">Keyakinan model</span>
+                <span id="confidence-value" class="font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-ink tabular-nums sm:text-[36px]">0,0%</span>
+              </div>
+            </div>
+
+            <!-- Ultra-Thin Architectural Confidence Gauge -->
+            <div class="mt-4">
+              <div
+                id="confidence-meter"
+                role="meter"
+                aria-label="Tingkat keyakinan prediksi model"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                class="h-[3px] w-full overflow-hidden rounded-full bg-well"
+              >
+                <div id="confidence-bar" class="confidence-fill h-full rounded-full bg-wine" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Editorial Sommelier AI Analysis (Hairline-Separated, Zero Box Clutter) -->
+            <div class="mt-6 border-t border-divider pt-5">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-medium text-secondary">Analisis Sommelier AI (Gemini)</span>
+                <span
+                  id="ai-source-badge"
+                  class="inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] font-medium"
+                >Gemini 2.5 Flash</span>
+              </div>
+              <p id="ai-explanation" class="max-w-[62ch] text-[14.5px] leading-[1.7] text-ink"></p>
+            </div>
+
+            <!-- Minimalist Flush Native <details> Raw JSON Viewer -->
+            <details id="raw-json-details" class="json-disclosure mt-5 border-t border-divider pt-4">
+              <summary class="rounded text-xs font-medium text-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine">
+                <span>Raw JSON (Request &amp; Response)</span>
+              </summary>
+              <div class="mt-3.5 space-y-3">
+                <div class="flex items-center justify-end">
+                  <button
+                    id="copy-json-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-canvas px-2.5 py-1 text-[11px] font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+                  >
+                    <i data-lucide="copy" class="h-3 w-3" aria-hidden="true"></i>
+                    <span id="copy-json-label">Salin JSON</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <div class="min-w-0">
+                    <div class="mb-1.5 font-mono text-[11px] text-muted">Request Payload</div>
+                    <pre id="raw-request-json" class="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-divider bg-canvas p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="mb-1.5 font-mono text-[11px] text-muted">Response Payload</div>
+                    <pre id="raw-response-json" class="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-divider bg-canvas p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 3B. Database History Ledger (GET /history + GET /stats) -->
+        <section aria-labelledby="history-heading" class="panel p-5 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="history-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
+                Riwayat Prediksi Database
+              </h2>
+              <p class="mt-0.5 text-xs text-muted">Pilih baris untuk memeriksa analisis lengkap dan JSON di atas.</p>
+            </div>
+
+            <button
+              id="refresh-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+            >
+              <span id="refresh-icon" class="inline-flex" aria-hidden="true"><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i></span>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <!-- Stripe-Inspired Hairline Metrics Strip (GET /stats) -->
+          <div id="stats-strip" class="mb-4 border-y border-divider py-3">
+            <div class="grid grid-cols-4 divide-x divide-divider tabular-nums">
+              <div class="pr-3">
+                <span class="block text-[11px] text-muted">Total</span>
+                <span id="stats-total" class="mt-0.5 block font-mono text-base font-medium text-ink">0</span>
+              </div>
+              <div class="px-3">
+                <span class="block text-[11px] text-muted">High</span>
+                <span id="stats-high" class="mt-0.5 block font-mono text-base font-medium text-emerald-800">0</span>
+              </div>
+              <div class="px-3">
+                <span class="block text-[11px] text-muted">Medium</span>
+                <span id="stats-medium" class="mt-0.5 block font-mono text-base font-medium text-amber-800">0</span>
+              </div>
+              <div class="pl-3">
+                <span class="block text-[11px] text-muted">Low</span>
+                <span id="stats-low" class="mt-0.5 block font-mono text-base font-medium text-red-800">0</span>
+              </div>
+            </div>
+            <div
+              class="mt-3 flex h-[2px] w-full overflow-hidden rounded-full bg-well"
+              role="img"
+              id="stats-bar"
+              aria-label="Distribusi kualitas prediksi: belum ada data"
+            >
+              <div id="stats-bar-high" class="bg-emerald-700 transition-all duration-300" style="width: 0%"></div>
+              <div id="stats-bar-medium" class="bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+              <div id="stats-bar-low" class="bg-red-700 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div
+            id="history-alert"
+            role="alert"
+            class="mb-3 hidden rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs text-amber-900"
+          ></div>
+
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="history-heading"
+            class="table-wrapper"
+          >
+            <table class="history-table">
+              <caption class="visually-hidden">Daftar riwayat prediksi kualitas wine dari database SQLite</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 44px;">ID</th>
+                  <th scope="col" style="width: 100px;">Waktu</th>
+                  <th scope="col" style="width: 176px;">Alc / pH / VA</th>
+                  <th scope="col" style="width: 78px;">Prediksi</th>
+                  <th scope="col" style="width: 76px;">Confidence</th>
+                  <th scope="col">Analisis AI</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-xs text-muted">
+                    Memuat riwayat prediksi...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const API_BASE = 'http://127.0.0.1:8000';
+      const HISTORY_LIMIT = 20;
+
+      // Grouped physicochemical features synchronized with PRD.md §3.2 Pydantic v2 bounds
+      const PARAMETER_GROUPS = [
+        {
+          title: 'Keasaman',
+          fields: [
+            { key: 'fixed_acidity', label: 'Keasaman Tetap', unit: 'g/dm³', min: 0.1, max: 20, step: 0.1, value: 7.9 },
+            { key: 'volatile_acidity', label: 'Keasaman Volatil', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, value: 0.48 },
+            { key: 'citric_acid', label: 'Asam Sitrat', unit: 'g/dm³', min: 0, max: 2, step: 0.01, value: 0.24 },
+            { key: 'pH', label: 'Tingkat pH', unit: 'pH', min: 2, max: 5, step: 0.01, value: 3.34 },
+          ],
+        },
+        {
+          title: 'Sulfur & Mineral',
+          fields: [
+            { key: 'free_sulfur_dioxide', label: 'SO₂ Bebas', unit: 'mg/dm³', min: 1, max: 150, step: 1, value: 15 },
+            { key: 'total_sulfur_dioxide', label: 'SO₂ Total', unit: 'mg/dm³', min: 1, max: 400, step: 1, value: 48 },
+            { key: 'sulphates', label: 'Sulfat', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, value: 0.63 },
+            { key: 'chlorides', label: 'Klorida', unit: 'g/dm³', min: 0.001, max: 1, step: 0.001, value: 0.078 },
+          ],
+        },
+        {
+          title: 'Struktur & Alkohol',
+          fields: [
+            { key: 'residual_sugar', label: 'Gula Residu', unit: 'g/dm³', min: 0.1, max: 50, step: 0.1, value: 2.2 },
+            { key: 'density', label: 'Densitas', unit: 'g/cm³', min: 0.98, max: 1.05, step: 0.0001, value: 0.9968 },
+            { key: 'alcohol', label: 'Kadar Alkohol', unit: '% vol', min: 5, max: 20, step: 0.1, value: 10.6, fullSpan: true },
+          ],
+        },
+      ];
+
+      const PARAMETERS = PARAMETER_GROUPS.flatMap((group) => group.fields);
+
+      // UCI Red Wine representative profiles verified against wine_model.pkl (PRD.md §4)
+      const PRESETS = {
+        high: {
+          fixed_acidity: 8.5,
+          volatile_acidity: 0.28,
+          citric_acid: 0.48,
+          residual_sugar: 2.1,
+          chlorides: 0.062,
+          free_sulfur_dioxide: 18,
+          total_sulfur_dioxide: 42,
+          density: 0.9952,
+          pH: 3.28,
+          sulphates: 0.82,
+          alcohol: 12.8,
+        },
+        medium: {
+          fixed_acidity: 7.9,
+          volatile_acidity: 0.48,
+          citric_acid: 0.24,
+          residual_sugar: 2.2,
+          chlorides: 0.078,
+          free_sulfur_dioxide: 15,
+          total_sulfur_dioxide: 48,
+          density: 0.9968,
+          pH: 3.34,
+          sulphates: 0.63,
+          alcohol: 10.6,
+        },
+        low: {
+          fixed_acidity: 7.4,
+          volatile_acidity: 0.88,
+          citric_acid: 0.0,
+          residual_sugar: 1.9,
+          chlorides: 0.095,
+          free_sulfur_dioxide: 11,
+          total_sulfur_dioxide: 64,
+          density: 0.9978,
+          pH: 3.51,
+          sulphates: 0.46,
+          alcohol: 9.2,
+        },
+      };
+
+      const LABEL_STYLES = {
+        High: {
+          badgeClass: 'bg-emerald-50 text-emerald-900',
+          barClass: 'bg-emerald-700',
+          verdict: 'Kualitas Tinggi',
+        },
+        Medium: {
+          badgeClass: 'bg-amber-50 text-amber-900',
+          barClass: 'bg-amber-600',
+          verdict: 'Kualitas Sedang',
+        },
+        Low: {
+          badgeClass: 'bg-red-50 text-red-900',
+          barClass: 'bg-red-700',
+          verdict: 'Kualitas Rendah',
+        },
+      };
+
+      const state = {
+        activePreset: 'medium',
+        selectedLogId: null,
+        lastJsonPair: null,
+        historyRows: [],
+      };
+
+      const els = {
+        statusPill: document.getElementById('status-pill'),
+        statusDot: document.getElementById('status-dot'),
+        statusText: document.getElementById('status-text'),
+        fieldsContainer: document.getElementById('fields-container'),
+        form: document.getElementById('predict-form'),
+        formAlert: document.getElementById('form-alert'),
+        submitBtn: document.getElementById('submit-btn'),
+        submitSpinner: document.getElementById('submit-spinner'),
+        submitIcon: document.getElementById('submit-icon'),
+        submitLabel: document.getElementById('submit-label'),
+        presetButtons: [...document.querySelectorAll('.preset-tab')],
+        resultMeta: document.getElementById('result-meta'),
+        resultEmpty: document.getElementById('result-empty'),
+        resultContent: document.getElementById('result-content'),
+        qualityBadge: document.getElementById('quality-badge'),
+        qualityVerdict: document.getElementById('quality-verdict'),
+        confidenceValue: document.getElementById('confidence-value'),
+        confidenceMeter: document.getElementById('confidence-meter'),
+        confidenceBar: document.getElementById('confidence-bar'),
+        aiSourceBadge: document.getElementById('ai-source-badge'),
+        aiExplanation: document.getElementById('ai-explanation'),
+        rawRequestJson: document.getElementById('raw-request-json'),
+        rawResponseJson: document.getElementById('raw-response-json'),
+        copyJsonBtn: document.getElementById('copy-json-btn'),
+        copyJsonLabel: document.getElementById('copy-json-label'),
+        refreshBtn: document.getElementById('refresh-btn'),
+        refreshIcon: document.getElementById('refresh-icon'),
+        historyAlert: document.getElementById('history-alert'),
+        historyTbody: document.getElementById('history-tbody'),
+        statsTotal: document.getElementById('stats-total'),
+        statsHigh: document.getElementById('stats-high'),
+        statsMedium: document.getElementById('stats-medium'),
+        statsLow: document.getElementById('stats-low'),
+        statsBar: document.getElementById('stats-bar'),
+        statsBarHigh: document.getElementById('stats-bar-high'),
+        statsBarMedium: document.getElementById('stats-bar-medium'),
+        statsBarLow: document.getElementById('stats-bar-low'),
+      };
+
+      const timeFormatter = new Intl.DateTimeFormat('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const pctFormatter = new Intl.NumberFormat('id-ID', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+
+      const formatTimestamp = (isoString) => {
+        if (!isoString) return '—';
+        const parsed = new Date(isoString);
+        return Number.isNaN(parsed.getTime()) ? String(isoString) : timeFormatter.format(parsed);
+      };
+
+      const normalizeConfidencePct = (raw) => {
+        const num = Number(raw);
+        if (!Number.isFinite(num)) return 0;
+        const pct = num <= 1 ? num * 100 : num;
+        return Math.max(0, Math.min(100, pct));
+      };
+
+      // Backend contract returns parsed dict; handle JSON-stringified payloads defensively
+      const parseInputPayload = (payload) => {
+        if (payload && typeof payload === 'object') return payload;
+        if (typeof payload === 'string') {
+          try {
+            const parsed = JSON.parse(payload);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+          } catch {
+            return {};
+          }
+        }
+        return {};
+      };
+
+      const extractFastApiError = (body, status) => {
+        if (body && Array.isArray(body.detail)) {
+          const issues = body.detail.map((item) => {
+            const loc = Array.isArray(item.loc) ? item.loc : [];
+            const field = loc[loc.length - 1];
+            const cleanMsg = String(item.msg || '').replace(/^Value error,\s*/i, '');
+            if (!field || field === 'body') return cleanMsg;
+            const param = PARAMETERS.find((p) => p.key === field);
+            return `${param ? param.label : field}: ${cleanMsg}`;
+          });
+          return `Validasi server gagal (HTTP 422): ${issues.join('; ')}`;
+        }
+        if (body && typeof body.detail === 'string') {
+          return `${body.detail} (HTTP ${status})`;
+        }
+        return `Server mengembalikan galat HTTP ${status}.`;
+      };
+
+      async function apiFetch(path, { method = 'GET', body, timeoutMs = 8000 } = {}) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+        try {
+          const response = await fetch(`${API_BASE}${path}`, {
+            method,
+            headers: body ? { 'Content-Type': 'application/json' } : undefined,
+            body: body ? JSON.stringify(body) : undefined,
+            signal: controller.signal,
+          });
+
+          const rawText = await response.text();
+          let data = null;
+          if (rawText) {
+            try {
+              data = JSON.parse(rawText);
+            } catch {
+              data = { detail: rawText };
+            }
+          }
+
+          if (!response.ok) {
+            const err = new Error(extractFastApiError(data, response.status));
+            err.status = response.status;
+            throw err;
+          }
+
+          return data;
+        } catch (error) {
+          if (error.name === 'AbortError') {
+            throw new Error(`Permintaan ke backend melebihi batas waktu (${Math.round(timeoutMs / 1000)} dtk).`);
+          }
+          if (error instanceof TypeError) {
+            if (window.location.protocol === 'file:') {
+              throw new Error('Halaman dibuka lewat file:// (diblokir CORS loopback). Jalankan python3 -m http.server 5500 --bind 127.0.0.1 --directory frontend lalu buka http://127.0.0.1:5500.');
+            }
+            throw new Error('Backend tidak terjangkau. Jalankan uvicorn app:app --reload di http://127.0.0.1:8000.');
+          }
+          throw error;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      // --- Accessible post-interaction validation sync (:user-invalid + ARIA live region) ---
+      const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+      const dirtyMap = new WeakMap();
+      const flaggedFields = new WeakSet();
+      const announcedFields = new WeakSet();
+      let announceTimer;
+      let lastAnnouncedField = null;
+
+      const liveAnnouncer = document.createElement('div');
+      liveAnnouncer.setAttribute('aria-live', 'polite');
+      liveAnnouncer.className = 'visually-hidden';
+      document.body.append(liveAnnouncer);
+
+      const linkFieldError = (input, isShown) => {
+        const errorId = input.dataset.error;
+        if (!errorId) return;
+        const ids = (input.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (isShown) ids.push(errorId);
+        if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+        else input.removeAttribute('aria-describedby');
+      };
+
+      const announceFieldError = (input) => {
+        const errorNode = document.getElementById(input.dataset.error);
+        if (!errorNode) return;
+        const label = input.labels?.[0]?.textContent?.replace(/\s+/g, ' ').trim() || input.name;
+        clearTimeout(announceTimer);
+        liveAnnouncer.textContent = '';
+        lastAnnouncedField = input;
+        announceTimer = setTimeout(() => {
+          liveAnnouncer.textContent = `${label}: ${errorNode.textContent.replace(/\s+/g, ' ').trim()}`;
+        }, 500);
+      };
+
+      const syncFieldAria = (input, shouldAnnounce = false) => {
+        if (!input.matches?.('input')) return;
+        const isInvalid = supportsUserInvalid
+          ? input.matches(':user-invalid')
+          : input.classList.contains('user-invalid-fallback');
+
+        const shell = input.closest('.input-shell');
+        if (shell && !supportsUserInvalid) {
+          shell.classList.toggle('shell-invalid-fallback', isInvalid);
+        }
+
+        if (isInvalid) {
+          if (shouldAnnounce && !announcedFields.has(input)) {
+            announceFieldError(input);
+            announcedFields.add(input);
+          }
+          input.setAttribute('aria-invalid', 'true');
+          linkFieldError(input, true);
+          flaggedFields.add(input);
+        } else if (flaggedFields.has(input) || input.getAttribute('aria-invalid') !== 'true') {
+          input.setAttribute('aria-invalid', 'false');
+          linkFieldError(input, false);
+          flaggedFields.delete(input);
+          announcedFields.delete(input);
+          if (lastAnnouncedField === input) {
+            clearTimeout(announceTimer);
+            liveAnnouncer.textContent = '';
+          }
+        }
+      };
+
+      function buildParameterInputs() {
+        const fragment = document.createDocumentFragment();
+
+        PARAMETER_GROUPS.forEach((group, groupIdx) => {
+          const fieldset = document.createElement('fieldset');
+          fieldset.className = groupIdx > 0 ? 'border-t border-divider pt-3' : '';
+
+          const legend = document.createElement('legend');
+          legend.className = 'mb-2 pr-2.5 text-[11px] font-medium text-muted';
+          legend.textContent = group.title;
+          fieldset.append(legend);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 gap-x-3 gap-y-2.5 sm:grid-cols-2';
+
+          for (const param of group.fields) {
+            const field = document.createElement('div');
+            field.className = param.fullSpan ? 'sm:col-span-2' : '';
+
+            const label = document.createElement('label');
+            label.htmlFor = `input-${param.key}`;
+            label.className = 'mb-1 block text-xs font-medium text-secondary';
+            label.textContent = param.label;
+
+            const shell = document.createElement('div');
+            shell.className = 'input-shell';
+
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.id = `input-${param.key}`;
+            input.name = param.key;
+            input.required = true;
+            input.min = String(param.min);
+            input.max = String(param.max);
+            input.step = String(param.step);
+            input.value = String(param.value);
+            input.inputMode = 'decimal';
+            input.className = 'param-input';
+            input.dataset.error = `error-${param.key}`;
+            input.setAttribute('aria-invalid', 'false');
+
+            const unit = document.createElement('span');
+            unit.className = 'param-unit';
+            unit.setAttribute('aria-hidden', 'true');
+            unit.textContent = param.unit;
+
+            shell.append(input, unit);
+
+            const errorMsg = document.createElement('div');
+            errorMsg.id = `error-${param.key}`;
+            errorMsg.className = 'field-error';
+
+            const errorIcon = document.createElement('span');
+            errorIcon.setAttribute('role', 'img');
+            errorIcon.setAttribute('aria-label', 'Galat');
+            errorIcon.textContent = '!';
+            errorIcon.className = 'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-red-700 text-[10px] font-semibold text-white';
+
+            const errorText = document.createElement('span');
+            errorText.textContent = `Isi nilai ${param.min}–${param.max} ${param.unit}.`;
+
+            errorMsg.append(errorIcon, errorText);
+            field.append(label, shell, errorMsg);
+            grid.append(field);
+          }
+
+          fieldset.append(grid);
+          fragment.append(fieldset);
+        });
+
+        els.fieldsContainer.replaceChildren(fragment);
+      }
+
+      // Enforce cross-field sulfur constraint matching WineInput.check_sulfur in app.py
+      function syncSulfurConstraint() {
+        const freeInput = document.getElementById('input-free_sulfur_dioxide');
+        const totalInput = document.getElementById('input-total_sulfur_dioxide');
+        if (!freeInput || !totalInput) return;
+
+        const freeVal = Number(freeInput.value);
+        const totalVal = Number(totalInput.value);
+        const errorNode = document.getElementById('error-free_sulfur_dioxide')?.lastElementChild;
+
+        if (Number.isFinite(freeVal) && Number.isFinite(totalVal) && freeVal > totalVal) {
+          const msg = 'SO₂ bebas harus kurang dari atau sama dengan SO₂ total.';
+          freeInput.setCustomValidity(msg);
+          if (errorNode) errorNode.textContent = msg;
+        } else {
+          freeInput.setCustomValidity('');
+          if (errorNode) errorNode.textContent = 'Isi nilai 1–150 mg/dm³.';
+        }
+      }
+
+      function wireValidationSync() {
+        const updateFallback = (input) => {
+          const valid = input.validity.valid;
+          input.classList.toggle('user-invalid-fallback', !valid);
+          syncFieldAria(input, !valid);
+        };
+
+        els.form.addEventListener('blur', (e) => {
+          const input = e.target;
+          if (!input.matches?.('input')) return;
+          if (input.name === 'free_sulfur_dioxide' || input.name === 'total_sulfur_dioxide') {
+            syncSulfurConstraint();
+          }
+          if (!supportsUserInvalid) {
+            const st = dirtyMap.get(input) || { interacted: false, blurred: false };
+            st.blurred = true;
+            dirtyMap.set(input, st);
+            if (st.interacted) updateFallback(input);
+          } else {
+            syncFieldAria(input, true);
+          }
+        }, true);
+
+        els.form.addEventListener('input', (e) => {
+          const input = e.target;
+          if (!input.matches?.('input')) return;
+          setActivePreset(null);
+          if (input.name === 'free_sulfur_dioxide' || input.name === 'total_sulfur_dioxide') {
+            syncSulfurConstraint();
+            const freeInput = document.getElementById('input-free_sulfur_dioxide');
+            if (freeInput && freeInput !== input) syncFieldAria(freeInput);
+          }
+          if (!supportsUserInvalid) {
+            const st = dirtyMap.get(input) || { interacted: false, blurred: false };
+            st.interacted = true;
+            dirtyMap.set(input, st);
+            if (st.blurred) updateFallback(input);
+          } else if (input.hasAttribute('aria-invalid')) {
+            syncFieldAria(input);
+          }
+        });
+
+        els.form.addEventListener('invalid', (e) => {
+          const input = e.target;
+          announcedFields.add(input);
+          if (!supportsUserInvalid) {
+            dirtyMap.set(input, { interacted: true, blurred: true });
+            updateFallback(input);
+          } else {
+            syncFieldAria(input);
+          }
+        }, true);
+      }
+
+      // --- Pure DOM Render Functions ---
+      function renderStatus(isOnline) {
+        if (isOnline) {
+          els.statusDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-600';
+          els.statusText.textContent = 'Online';
+          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-emerald-900 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
+        } else {
+          els.statusDot.className = 'h-1.5 w-1.5 rounded-full bg-red-600';
+          els.statusText.textContent = 'Offline — jalankan uvicorn app:app --reload';
+          els.statusPill.className = 'inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-red-900 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine';
+        }
+      }
+
+      function setActivePreset(presetKey) {
+        state.activePreset = presetKey;
+        for (const btn of els.presetButtons) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.preset === presetKey));
+        }
+      }
+
+      function applyPreset(presetKey) {
+        const preset = PRESETS[presetKey];
+        if (!preset) return;
+        for (const param of PARAMETERS) {
+          const input = document.getElementById(`input-${param.key}`);
+          if (!input) continue;
+          input.value = String(preset[param.key]);
+          input.setCustomValidity('');
+          input.classList.remove('user-invalid-fallback');
+          input.closest('.input-shell')?.classList.remove('shell-invalid-fallback');
+          dirtyMap.delete(input);
+        }
+        syncSulfurConstraint();
+        for (const param of PARAMETERS) {
+          const input = document.getElementById(`input-${param.key}`);
+          if (input) syncFieldAria(input);
+        }
+        renderFormAlert('');
+        setActivePreset(presetKey);
+      }
+
+      function renderFormAlert(message) {
+        if (!message) {
+          els.formAlert.textContent = '';
+          els.formAlert.classList.add('hidden');
+          return;
+        }
+        els.formAlert.textContent = message;
+        els.formAlert.classList.remove('hidden');
+      }
+
+      function renderHistoryAlert(message) {
+        if (!message) {
+          els.historyAlert.textContent = '';
+          els.historyAlert.classList.add('hidden');
+          return;
+        }
+        els.historyAlert.textContent = message;
+        els.historyAlert.classList.remove('hidden');
+      }
+
+      function setSubmitting(isBusy) {
+        els.submitBtn.disabled = isBusy;
+        els.submitBtn.setAttribute('aria-busy', String(isBusy));
+        els.submitLabel.textContent = isBusy ? 'Menjalankan inferensi...' : 'Prediksi Kualitas';
+        els.submitSpinner.classList.toggle('hidden', !isBusy);
+        els.submitIcon.classList.toggle('hidden', isBusy);
+      }
+
+      function setRefreshing(isBusy) {
+        els.refreshBtn.disabled = isBusy;
+        els.refreshIcon.classList.toggle('spin-active', isBusy);
+      }
+
+      function createQualityBadge(label) {
+        const style = LABEL_STYLES[label] || {
+          badgeClass: 'bg-well text-ink',
+          verdict: label || '—',
+        };
+        const span = document.createElement('span');
+        span.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${style.badgeClass}`;
+        span.textContent = label || '—';
+        return span;
+      }
+
+      function renderResult(responseData, requestPayload, { sourceLabel = 'Inferensi terbaru' } = {}) {
+        const label = responseData.predicted_label || 'Medium';
+        const style = LABEL_STYLES[label] || {
+          badgeClass: 'bg-well text-ink',
+          barClass: 'bg-wine',
+          verdict: label,
+        };
+        const pct = normalizeConfidencePct(responseData.confidence);
+        const pctText = `${pctFormatter.format(pct)}%`;
+
+        els.resultEmpty.classList.add('hidden');
+        els.resultContent.classList.remove('hidden');
+
+        els.resultMeta.textContent = `#${responseData.id ?? '—'} · ${formatTimestamp(responseData.created_at)} · ${sourceLabel}`;
+        els.qualityBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${style.badgeClass}`;
+        els.qualityBadge.textContent = label;
+        els.qualityVerdict.textContent = style.verdict;
+
+        els.confidenceValue.textContent = pctText;
+        els.confidenceMeter.setAttribute('aria-valuenow', pct.toFixed(1));
+        els.confidenceMeter.setAttribute('aria-valuetext', pctText);
+        els.confidenceBar.className = `confidence-fill h-full rounded-full ${style.barClass}`;
+        els.confidenceBar.style.width = `${pct.toFixed(1)}%`;
+
+        const explanationText = responseData.ai_explanation || 'Analisis AI tidak tersedia.';
+        const isLocalFallback = explanationText.startsWith('Ringkasan lokal');
+        els.aiSourceBadge.textContent = isLocalFallback ? 'Fallback Lokal' : 'Gemini 2.5 Flash';
+        els.aiSourceBadge.className = isLocalFallback
+          ? 'inline-flex items-center rounded-md bg-well px-2 py-0.5 font-mono text-[11px] font-medium text-secondary'
+          : 'inline-flex items-center rounded-md bg-wine-tint px-2 py-0.5 font-mono text-[11px] font-medium text-wine';
+        els.aiExplanation.textContent = explanationText;
+
+        const formattedRequest = requestPayload ?? {};
+        const formattedResponse = {
+          id: responseData.id,
+          predicted_label: responseData.predicted_label,
+          confidence: responseData.confidence,
+          ai_explanation: responseData.ai_explanation,
+          created_at: responseData.created_at,
+        };
+
+        state.lastJsonPair = { request: formattedRequest, response: formattedResponse };
+        els.rawRequestJson.textContent = JSON.stringify(formattedRequest, null, 2);
+        els.rawResponseJson.textContent = JSON.stringify(formattedResponse, null, 2);
+      }
+
+      function renderStats(stats) {
+        const total = Number(stats?.total) || 0;
+        const byLabel = stats?.by_label || {};
+        const high = Number(byLabel.High) || 0;
+        const medium = Number(byLabel.Medium) || 0;
+        const low = Number(byLabel.Low) || 0;
+
+        els.statsTotal.textContent = String(total);
+        els.statsHigh.textContent = String(high);
+        els.statsMedium.textContent = String(medium);
+        els.statsLow.textContent = String(low);
+
+        const denom = total > 0 ? total : high + medium + low;
+        if (denom > 0) {
+          els.statsBarHigh.style.width = `${(high / denom) * 100}%`;
+          els.statsBarMedium.style.width = `${(medium / denom) * 100}%`;
+          els.statsBarLow.style.width = `${(low / denom) * 100}%`;
+          els.statsBar.setAttribute('aria-label', `Distribusi kualitas: High ${high}, Medium ${medium}, Low ${low} dari ${total} prediksi`);
+        } else {
+          els.statsBarHigh.style.width = '0%';
+          els.statsBarMedium.style.width = '0%';
+          els.statsBarLow.style.width = '0%';
+          els.statsBar.setAttribute('aria-label', 'Distribusi kualitas prediksi: belum ada data');
+        }
+      }
+
+      function renderHistoryEmptyMessage(text) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 6;
+        cell.className = 'py-8 text-center text-xs text-muted';
+        cell.textContent = text;
+        row.append(cell);
+        els.historyTbody.replaceChildren(row);
+      }
+
+      function renderHistory(logs) {
+        state.historyRows = Array.isArray(logs) ? logs : [];
+
+        if (!state.historyRows.length) {
+          renderHistoryEmptyMessage('Belum ada riwayat prediksi tersimpan di SQLite.');
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        for (const item of state.historyRows) {
+          const payload = parseInputPayload(item.input_payload);
+          const tr = document.createElement('tr');
+          tr.dataset.logId = String(item.id);
+          if (state.selectedLogId === item.id) {
+            tr.dataset.selected = 'true';
+          }
+
+          const thId = document.createElement('th');
+          thId.scope = 'row';
+          const inspectBtn = document.createElement('button');
+          inspectBtn.type = 'button';
+          inspectBtn.className = 'font-mono text-xs font-medium text-wine underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine rounded';
+          inspectBtn.textContent = `#${item.id}`;
+          inspectBtn.setAttribute('aria-label', `Lihat detail prediksi #${item.id}`);
+          thId.append(inspectBtn);
+
+          const tdTime = document.createElement('td');
+          tdTime.className = 'tabular-nums text-xs text-muted whitespace-nowrap';
+          tdTime.textContent = formatTimestamp(item.created_at);
+
+          const tdMetrics = document.createElement('td');
+          tdMetrics.className = 'font-mono text-[11px] text-ink whitespace-nowrap tabular-nums overflow-hidden text-ellipsis';
+          const alc = payload.alcohol ?? '—';
+          const ph = payload.pH ?? '—';
+          const va = payload.volatile_acidity ?? '—';
+          tdMetrics.textContent = `${alc}% / ${ph} / ${va}`;
+
+          const tdPred = document.createElement('td');
+          tdPred.append(createQualityBadge(item.predicted_label));
+
+          const tdConf = document.createElement('td');
+          tdConf.className = 'font-mono text-xs font-medium text-ink whitespace-nowrap tabular-nums';
+          tdConf.textContent = `${pctFormatter.format(normalizeConfidencePct(item.confidence))}%`;
+
+          // Full untruncated text stays in DOM; CSS handles visual ellipsis
+          const tdAi = document.createElement('td');
+          const excerpt = document.createElement('span');
+          excerpt.className = 'ai-excerpt';
+          excerpt.textContent = item.ai_explanation || '—';
+          tdAi.append(excerpt);
+
+          const inspectRecord = () => {
+            state.selectedLogId = item.id;
+            renderResult(item, payload, { sourceLabel: 'Riwayat SQLite' });
+            for (const rowNode of els.historyTbody.querySelectorAll('tr[data-log-id]')) {
+              rowNode.dataset.selected = rowNode.dataset.logId === String(item.id) ? 'true' : 'false';
+            }
+          };
+
+          tr.addEventListener('click', inspectRecord);
+          tr.append(thId, tdTime, tdMetrics, tdPred, tdConf, tdAi);
+          fragment.append(tr);
+        }
+
+        els.historyTbody.replaceChildren(fragment);
+      }
+
+      // --- Data Flows ---
+      async function checkHealth() {
+        try {
+          await apiFetch('/health', { timeoutMs: 4000 });
+          renderStatus(true);
+          return true;
+        } catch (err) {
+          if (err.status === 404) {
+            try {
+              await apiFetch('/', { timeoutMs: 4000 });
+              renderStatus(true);
+              return true;
+            } catch {
+              renderStatus(false);
+              return false;
+            }
+          }
+          renderStatus(false);
+          return false;
+        }
+      }
+
+      async function loadDashboardData() {
+        setRefreshing(true);
+        renderHistoryAlert('');
+
+        const online = await checkHealth();
+        if (!online) {
+          renderHistoryAlert('Backend belum aktif. Jalankan uvicorn app:app --reload lalu klik Refresh.');
+          if (!state.historyRows.length) {
+            renderHistoryEmptyMessage('Belum terhubung ke backend.');
+          }
+          setRefreshing(false);
+          return;
+        }
+
+        const [historyRes, statsRes] = await Promise.allSettled([
+          apiFetch(`/history?limit=${HISTORY_LIMIT}`, { timeoutMs: 8000 }),
+          apiFetch('/stats', { timeoutMs: 8000 }),
+        ]);
+
+        if (historyRes.status === 'fulfilled') {
+          const payload = historyRes.value;
+          const rows = Array.isArray(payload) ? payload : (payload?.items ?? payload?.history ?? []);
+          renderHistory(rows);
+        } else {
+          renderHistoryAlert(`Gagal memuat riwayat: ${historyRes.reason.message}`);
+        }
+
+        if (statsRes.status === 'fulfilled' && statsRes.value) {
+          renderStats(statsRes.value);
+        }
+
+        setRefreshing(false);
+      }
+
+      function readFormPayload() {
+        const payload = {};
+        for (const param of PARAMETERS) {
+          const input = document.getElementById(`input-${param.key}`);
+          payload[param.key] = Number(input.value);
+        }
+        return payload;
+      }
+
+      async function handlePredictSubmit(event) {
+        event.preventDefault();
+        renderFormAlert('');
+        syncSulfurConstraint();
+
+        if (!els.form.reportValidity()) {
+          return;
+        }
+
+        const payload = readFormPayload();
+        setSubmitting(true);
+
+        try {
+          const result = await apiFetch('/predict', {
+            method: 'POST',
+            body: payload,
+            timeoutMs: 20000,
+          });
+
+          renderStatus(true);
+          state.selectedLogId = result.id ?? null;
+          renderResult(result, payload, { sourceLabel: 'Inferensi terbaru' });
+          await loadDashboardData();
+        } catch (error) {
+          renderFormAlert(error.message);
+          if (!error.status) {
+            renderStatus(false);
+          }
+        } finally {
+          setSubmitting(false);
+        }
+      }
+
+      async function handleCopyJson() {
+        if (!state.lastJsonPair) return;
+        const text = JSON.stringify(state.lastJsonPair, null, 2);
+        try {
+          await navigator.clipboard.writeText(text);
+          els.copyJsonLabel.textContent = 'Tersalin';
+          setTimeout(() => {
+            els.copyJsonLabel.textContent = 'Salin JSON';
+          }, 1600);
+        } catch {
+          els.copyJsonLabel.textContent = 'Gagal menyalin';
+          setTimeout(() => {
+            els.copyJsonLabel.textContent = 'Salin JSON';
+          }, 1600);
+        }
+      }
+
+      // --- Bootstrap ---
+      buildParameterInputs();
+      wireValidationSync();
+      setActivePreset('medium');
+
+      for (const btn of els.presetButtons) {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      }
+      els.form.addEventListener('submit', handlePredictSubmit);
+      els.refreshBtn.addEventListener('click', loadDashboardData);
+      els.statusPill.addEventListener('click', loadDashboardData);
+      els.copyJsonBtn.addEventListener('click', handleCopyJson);
+
+      if (window.lucide?.createIcons) {
+        window.lucide.createIcons();
+      } else {
+        window.addEventListener('load', () => window.lucide?.createIcons?.(), { once: true });
+      }
+
+      loadDashboardData();
+    })();
+  </script>
+</body>
+</html>
