@@ -6,7 +6,7 @@
   <title>VinoSense AI — Prediksi Kualitas Wine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,24 +14,30 @@
         extend: {
           colors: {
             canvas: '#FAF9F6',
-            surface: '#FFFFFF',
-            well: '#F3EFE9',
-            hairline: '#E6E1D9',
-            divider: '#EFECE6',
-            ink: '#181416',
-            secondary: '#595255',
-            muted: '#6D6669',
+            paper: '#FFFFFF',
+            well: '#F2EEE7',
+            hairline: '#E4DDD3',
+            divider: '#EDE8DF',
+            ink: '#1A1315',
+            secondary: '#564B4F',
+            muted: '#6C6266',
+            oxblood: {
+              DEFAULT: '#260A15',
+              elevated: '#320E1D',
+              line: 'rgba(250, 244, 232, 0.14)',
+            },
+            parchment: '#FAF4E8',
             wine: {
               DEFAULT: '#6D1D3A',
-              hover: '#56152D',
-              active: '#420F22',
-              tint: '#F8EEF2',
-              border: '#E4C8D2',
+              hover: '#511229',
+              active: '#3C0C1E',
+              tint: '#F7EBF0',
+              border: '#DFC1CC',
             },
           },
           fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
@@ -44,61 +50,155 @@
       color-scheme: light;
     }
 
+    ::selection {
+      background-color: #6D1D3A;
+      color: #FAF4E8;
+    }
+
     body {
       background-color: #FAF9F6;
-      color: #181416;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: #1A1315;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      /* Subtle tactile wine-paper atmosphere */
+      background-image: radial-gradient(rgba(109, 29, 58, 0.045) 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
     }
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Flat architectural panel: depth via crisp warm hairline, zero blurry SaaS shadow */
-    .panel {
-      background-color: #FFFFFF;
-      border: 1px solid #E6E1D9;
+    /* Architectural registration crosshairs inspired by Lusion's editorial grid */
+    .crosshair {
+      position: relative;
+    }
+
+    .crosshair::before,
+    .crosshair::after {
+      content: "+";
+      position: absolute;
+      top: -9px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      line-height: 1;
+      color: rgba(109, 29, 58, 0.42);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .crosshair::before {
+      left: -4px;
+    }
+
+    .crosshair::after {
+      right: -4px;
+    }
+
+    /* Inverted Cellar Oxblood Verdict Plaque (Casa Momo editorial contrast) */
+    .verdict-plaque {
+      background:
+        radial-gradient(120% 90% at 88% 12%, rgba(139, 38, 75, 0.42) 0%, rgba(38, 10, 21, 0) 62%),
+        linear-gradient(165deg, #2C0C18 0%, #1E0710 100%);
+      color: #FAF4E8;
       border-radius: 16px;
+      border: 1px solid rgba(109, 29, 58, 0.32);
     }
 
-    /* Precision laboratory numeric control with integrated right-aligned unit */
-    .input-shell {
-      display: flex;
+    /* Preset tactile pills (Lusion-style micro-dot + dark active pill) */
+    .preset-bar {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background-color: #EFEAE2;
+      border: 1px solid #E4DDD3;
+    }
+
+    .preset-pill {
+      display: inline-flex;
       align-items: center;
-      height: 2.1875rem;
-      border-radius: 8px;
-      border: 1px solid #E2DCD3;
-      background-color: #FCFBF9;
-      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      justify-content: center;
+      gap: 0.375rem;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #564B4F;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
     }
 
-    .input-shell:hover {
-      border-color: #C9C0B4;
+    .preset-pill:hover {
+      color: #1A1315;
+    }
+
+    .preset-pill .pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: currentColor;
+      opacity: 0.35;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .preset-pill[aria-pressed="true"] {
+      background-color: #260A15;
+      color: #FAF4E8;
+    }
+
+    .preset-pill[aria-pressed="true"] .pill-dot {
+      opacity: 1;
+      background-color: #E7B8C8;
+      transform: scale(1.15);
+    }
+
+    .preset-pill:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: 2px;
+    }
+
+    /* Compact dual-control assay field (inline numeric readout + hairline native slider) */
+    .assay-cell {
+      padding: 0.55rem 0.7rem 0.35rem;
+      border-radius: 10px;
+      border: 1px solid #EAE3D9;
       background-color: #FFFFFF;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
 
-    .input-shell:focus-within {
+    .assay-cell:hover {
+      border-color: #D4C9BA;
+    }
+
+    .assay-cell:focus-within {
       border-color: #6D1D3A;
-      background-color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(109, 29, 58, 0.1);
+      box-shadow: 0 0 0 3px rgba(109, 29, 58, 0.08);
+    }
+
+    .param-num-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
     }
 
     .param-input {
-      width: 100%;
-      min-width: 0;
-      height: 100%;
+      width: 4.4rem;
       border: 0;
+      border-bottom: 1px solid transparent;
       background: transparent;
-      padding: 0 0.5rem 0 0.7rem;
+      padding: 0 0.1rem;
+      text-align: right;
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-size: 0.8125rem;
       font-weight: 500;
-      color: #181416;
+      color: #1A1315;
       font-variant-numeric: tabular-nums;
       appearance: textfield;
       -moz-appearance: textfield;
+      transition: border-color 140ms ease;
     }
 
     .param-input::-webkit-outer-spin-button,
@@ -109,89 +209,235 @@
 
     .param-input:focus {
       outline: none;
+      border-bottom-color: #6D1D3A;
     }
 
     .param-unit {
-      flex-shrink: 0;
-      padding-right: 0.65rem;
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.6875rem;
-      color: #787074;
+      font-size: 0.66rem;
+      color: #776D71;
+      white-space: nowrap;
       user-select: none;
-      pointer-events: none;
+    }
+
+    /* Native range slider (modern-web-guidance: slider) with >= 3:1 track contrast */
+    input[type="range"].assay-slider {
+      --slider-track-size: 2px;
+      --slider-thumb-size: 12px;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: #968D85;
+      --slider-fill-color: #6D1D3A;
+      --slider-thumb-color: #6D1D3A;
+      --slider-direction: to right;
+      --attr-min: attr(min type(<number>), 0);
+      --attr-max: attr(max type(<number>), 100);
+      --control-value: attr(value type(<number>), 50);
+      --slider-progress: calc(
+        progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+      );
+
+      appearance: none;
+      inline-size: 100%;
+      block-size: 1.4rem;
+      margin: 0.1rem 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    @supports not (opacity: progress(1, 0, 100)) {
+      input[type="range"].assay-slider {
+        --slider-progress: calc(
+          (var(--control-value) - var(--attr-min)) /
+          (var(--attr-max) - var(--attr-min)) * 100%
+        );
+      }
+    }
+
+    input[type="range"].assay-slider::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(
+        var(--slider-direction),
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress)
+      );
+    }
+
+    input[type="range"].assay-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2px solid #FAF9F6;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 0 0 1px rgba(109, 29, 58, 0.35);
+      transition: transform 120ms ease;
+    }
+
+    input[type="range"].assay-slider:hover::-webkit-slider-thumb {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].assay-slider::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+
+    input[type="range"].assay-slider::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+
+    input[type="range"].assay-slider::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2px solid #FAF9F6;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 0 0 1px rgba(109, 29, 58, 0.35);
+    }
+
+    input[type="range"].assay-slider:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     /* Post-interaction validation using :user-invalid with :is() fallback guard */
     .field-error {
       display: none;
-      margin-top: 0.3rem;
-      font-size: 0.72rem;
+      margin-top: 0.25rem;
+      font-size: 0.7rem;
       line-height: 1.35;
-      color: #A61C1C;
+      color: #B42318;
     }
 
-    .input-shell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)),
-    .input-shell.shell-invalid-fallback {
+    .assay-cell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)),
+    .assay-cell.cell-invalid-fallback {
       border-color: #B42318;
       background-color: #FEF5F4;
       box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.08);
     }
 
-    .input-shell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)) + .field-error,
-    .input-shell.shell-invalid-fallback + .field-error {
+    .assay-cell:has(:is(.param-input:user-invalid, .param-input.user-invalid-fallback)) + .field-error,
+    .assay-cell.cell-invalid-fallback + .field-error {
       display: flex;
       align-items: baseline;
-      gap: 0.3rem;
+      gap: 0.28rem;
     }
 
-    /* Segmented preset selector (Linear / Apple-inspired recessed track) */
-    .segmented-track {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.25rem;
-      padding: 0.25rem;
-      border-radius: 10px;
-      background-color: #F3EFE9;
-      border: 1px solid #EAE5DC;
-    }
-
-    .preset-tab {
+    /* Lusion-inspired magnetic pill CTA with kinetic rolling text mask */
+    .cta-magnetic {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      border-radius: 7px;
-      padding: 0.4rem 0.35rem;
-      font-size: 0.7rem;
+      justify-content: space-between;
+      width: 100%;
+      height: 3rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      background-color: #6D1D3A;
+      color: #FAF4E8;
+      font-size: 0.875rem;
       font-weight: 500;
-      color: #595255;
-      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      letter-spacing: 0.01em;
+      transition: background-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    @media (min-width: 420px) {
-      .preset-tab {
-        padding: 0.42rem 0.5rem;
-        font-size: 0.75rem;
+    .cta-magnetic:hover:not(:disabled) {
+      background-color: #511229;
+    }
+
+    .cta-magnetic:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .cta-magnetic:focus-visible {
+      outline: 2px solid #6D1D3A;
+      outline-offset: 3px;
+    }
+
+    .cta-roll-mask {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      height: 1.25rem;
+      overflow: hidden;
+      line-height: 1.25rem;
+    }
+
+    .cta-roll-line {
+      display: block;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cta-magnetic:hover:not(:disabled) .cta-roll-line {
+        transform: translateY(-100%);
+      }
+
+      .cta-magnetic:hover:not(:disabled) .cta-indicator-dot {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      .cta-magnetic:hover:not(:disabled) .cta-indicator-arrow {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .stage-reveal {
+        animation: stageReveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .stage-reveal-delay {
+        animation: stageReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+      }
+
+      .radar-polygon {
+        transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .confidence-fill {
+        transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .spin-active {
+        animation: spin 750ms linear infinite;
       }
     }
 
-    .preset-tab:hover {
-      color: #181416;
+    @keyframes stageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .preset-tab[aria-pressed="true"] {
-      background-color: #FFFFFF;
-      color: #6D1D3A;
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(24, 20, 22, 0.06), 0 0 0 1px rgba(24, 20, 22, 0.04);
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    .preset-tab:focus-visible {
-      outline: 2px solid #6D1D3A;
-      outline-offset: 1px;
-    }
-
-    /* Accessible visually-hidden utility for live region and table caption */
+    /* Accessible visually-hidden utility */
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
       clip-path: inset(50%) !important;
@@ -204,7 +450,7 @@
       white-space: nowrap !important;
     }
 
-    /* Native <details> disclosure for Raw JSON viewer */
+    /* Native <details> disclosure inside dark oxblood plaque */
     details.json-disclosure > summary {
       list-style: none;
       display: flex;
@@ -252,27 +498,13 @@
         transition: block-size 240ms ease-in-out, content-visibility 240ms ease-in-out, display 240ms ease-in-out;
         transition-behavior: allow-discrete;
       }
-
-      .confidence-fill {
-        transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .spin-active {
-        animation: spin 750ms linear infinite;
-      }
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* Minimalist flat history table with container-query responsive stacking */
+    /* Full-width Editorial SQLite Tasting Ledger (responsive-table + single-line-overflow) */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(440px, 56vh);
+      max-block-size: min(420px, 55vh);
       container-type: inline-size;
     }
 
@@ -301,20 +533,21 @@
     }
 
     table.history-table thead th {
-      background-color: #FFFFFF;
-      color: #6D6669;
-      font-size: 0.72rem;
+      background-color: #FAF9F6;
+      color: #6C6266;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.6875rem;
       font-weight: 500;
       text-align: left;
-      padding: 0.6rem 0.625rem;
-      border-bottom: 1px solid #E6E1D9;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid #E4DDD3;
       white-space: nowrap;
     }
 
     table.history-table tbody th,
     table.history-table tbody td {
-      padding: 0.72rem 0.625rem;
-      border-bottom: 1px solid #F1EDE7;
+      padding: 0.8rem 0.75rem;
+      border-bottom: 1px solid #EDE8DF;
       font-size: 0.8125rem;
       vertical-align: middle;
     }
@@ -326,15 +559,15 @@
 
     table.history-table tbody tr[data-log-id] {
       cursor: pointer;
-      transition: background-color 110ms ease;
+      transition: background-color 130ms ease;
     }
 
     table.history-table tbody tr[data-log-id]:hover {
-      background-color: #FAF8F4;
+      background-color: #F4EFE8;
     }
 
     table.history-table tbody tr[data-selected="true"] {
-      background-color: #FAF3F6;
+      background-color: #F7EBF0;
     }
 
     table.history-table tbody tr[data-selected="true"] th:first-child {
@@ -347,16 +580,15 @@
       background-color: inherit;
     }
 
-    /* Visual-only single-line truncation: full text stays intact in DOM for copy, find, and AT */
     .ai-excerpt {
       display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #595255;
+      color: #463C40;
     }
 
-    @container (width < 580px) {
+    @container (width < 640px) {
       table.history-table,
       table.history-table thead,
       table.history-table tbody,
@@ -375,9 +607,9 @@
       }
 
       table.history-table tbody tr[data-log-id] {
-        margin-block-end: 0.65rem;
-        border: 1px solid #EAE5DC;
-        border-radius: 10px;
+        margin-block-end: 0.75rem;
+        border: 1px solid #E4DDD3;
+        border-radius: 12px;
         background-color: #FFFFFF;
         overflow: hidden;
       }
@@ -399,13 +631,13 @@
         position: sticky;
         inset-block-start: 0;
         z-index: 1;
-        background-color: #FAF9F6;
-        border-bottom: 1px solid #EFECE6;
+        background-color: #F4EFE8;
+        border-bottom: 1px solid #E4DDD3;
         padding: 0.5rem 0.75rem;
       }
 
       table.history-table tbody tr[data-selected="true"] th {
-        background-color: #F6E9EE;
+        background-color: #F5E5EC;
       }
 
       table.history-table tbody td {
@@ -413,14 +645,15 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 0.75rem;
-        padding: 0.45rem 0.75rem;
-        border-bottom: 1px solid #F5F2EC;
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid #F2EDE6;
       }
 
       table.history-table tbody td::before {
-        font-size: 0.72rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.6875rem;
         font-weight: 500;
-        color: #6D6669;
+        color: #6C6266;
         flex-shrink: 0;
       }
 
@@ -431,154 +664,223 @@
       table.history-table tbody td:nth-child(6) {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.2rem;
+        gap: 0.25rem;
       }
       table.history-table tbody td:nth-child(6)::before { content: var(--label-6); }
     }
   </style>
 </head>
 <body class="min-h-screen bg-canvas text-ink">
-  <!-- Panel 1: Full-Bleed Architectural Hairline Top Bar -->
-  <header class="sticky top-0 z-20 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Minimal 2-stroke geometric wine vessel mark -->
-        <svg class="h-5 w-5 shrink-0 text-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Band 1: Full-Bleed Architectural Masthead -->
+  <header class="sticky top-0 z-30 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-10">
+      <div class="flex items-center gap-3 min-w-0">
+        <svg class="h-5 w-5 shrink-0 text-wine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7.5 3h9l-.9 6.2a4.6 4.6 0 0 1-9.2 0L7.5 3Z" />
           <path d="M12 13.8V21M8.5 21h7" />
         </svg>
-        <h1 class="text-[15px] leading-snug tracking-tight">
-          <span class="font-serif text-[19px] font-medium tracking-[-0.02em] text-ink">VinoSense AI</span>
-          <span class="mx-1.5 text-hairline" aria-hidden="true">/</span>
-          <span class="font-normal text-secondary">Prediksi Kualitas Wine</span>
+        <h1 class="leading-snug">
+          <span class="font-display text-[23px] tracking-[-0.015em] text-ink">VinoSense AI</span>
+          <span class="mx-2 text-hairline" aria-hidden="true">/</span>
+          <span class="text-[13px] font-normal text-secondary">Prediksi Kualitas Wine</span>
         </h1>
       </div>
 
-      <button
-        id="status-pill"
-        type="button"
-        title="Klik untuk cek ulang koneksi FastAPI"
-        class="inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-secondary transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
-      >
-        <span id="status-dot" class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
-        <span id="status-text">Memeriksa backend...</span>
-      </button>
+      <div class="flex items-center gap-3">
+        <span id="masthead-count" class="hidden font-mono text-[11px] text-muted tabular-nums sm:inline">0 log SQLite</span>
+        <span class="hidden h-3 w-px bg-hairline sm:inline-block" aria-hidden="true"></span>
+        <button
+          id="status-pill"
+          type="button"
+          title="Klik untuk cek ulang koneksi server FastAPI"
+          class="inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium text-secondary transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+        >
+          <span id="status-dot" class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+          <span id="status-text">Memeriksa backend...</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 lg:px-8 lg:py-5">
-    <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-      <!-- Panel 2: Left Panel — Parameter Input & Quick Presets -->
-      <section aria-labelledby="input-panel-heading" class="panel p-5 lg:col-span-5">
-        <div class="mb-3.5 flex items-baseline justify-between gap-2">
-          <h2 id="input-panel-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
-            Parameter Kimia Wine
-          </h2>
-          <span class="font-mono text-[11px] text-muted">11 fitur · UCI</span>
-        </div>
+  <main class="mx-auto max-w-[1380px] px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+    <!-- Band 2: Asymmetric Editorial Workbench (Assay Console + Dark Oxblood Verdict Plaque) -->
+    <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-8">
+      <!-- Left Wing (6 cols): Interactive Assay Console -->
+      <section aria-labelledby="input-panel-heading" class="stage-reveal lg:col-span-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-mono text-[11px] text-wine">01</span>
+            <h2 id="input-panel-heading" class="text-[13px] font-semibold tracking-[-0.01em] text-ink">
+              Parameter Kimia Wine
+            </h2>
+          </div>
 
-        <!-- Precision 3-Segment Preset Selector -->
-        <div class="segmented-track mb-4" role="group" aria-label="Preset sampel uji">
-          <button type="button" data-preset="high" class="preset-tab">Sampel High</button>
-          <button type="button" data-preset="medium" class="preset-tab">Sampel Medium</button>
-          <button type="button" data-preset="low" class="preset-tab">Sampel Low</button>
+          <!-- Lusion-inspired tactile pill preset switcher -->
+          <div class="preset-bar" role="group" aria-label="Preset sampel uji">
+            <button type="button" data-preset="high" class="preset-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Sampel High</span>
+            </button>
+            <button type="button" data-preset="medium" class="preset-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Sampel Medium</span>
+            </button>
+            <button type="button" data-preset="low" class="preset-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Sampel Low</span>
+            </button>
+          </div>
         </div>
 
         <form id="predict-form" class="space-y-4">
-          <div id="fields-container" class="space-y-3"></div>
+          <div id="fields-container" class="space-y-4"></div>
 
           <div
             id="form-alert"
             role="alert"
-            class="hidden rounded-lg border border-red-200 bg-red-50/80 px-3.5 py-2.5 text-xs leading-relaxed text-red-900"
+            class="hidden rounded-xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-xs leading-relaxed text-red-900"
           ></div>
 
-          <div class="border-t border-divider pt-3.5">
-            <button
-              id="submit-btn"
-              type="submit"
-              class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[10px] bg-wine px-4 text-sm font-medium text-white transition-colors hover:bg-wine-hover active:bg-wine-active disabled:cursor-not-allowed disabled:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2"
-            >
-              <span id="submit-spinner" class="hidden h-3.5 w-3.5 rounded-full border-[1.75px] border-white/30 border-t-white spin-active" aria-hidden="true"></span>
-              <span id="submit-label">Prediksi Kualitas</span>
-              <span id="submit-icon" class="inline-flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          <div class="pt-1">
+            <button id="submit-btn" type="submit" class="cta-magnetic">
+              <span class="flex items-center gap-2.5">
+                <span id="submit-spinner" class="hidden h-3.5 w-3.5 rounded-full border-[1.75px] border-parchment/30 border-t-parchment spin-active" aria-hidden="true"></span>
+                <span class="cta-roll-mask">
+                  <span id="submit-label-primary" class="cta-roll-line">Prediksi Kualitas</span>
+                  <span id="submit-label-alt" class="cta-roll-line font-display italic text-[17px] tracking-normal" aria-hidden="true">Prediksi Kualitas</span>
+                </span>
+              </span>
+              <span class="relative flex h-5 w-5 items-center justify-center" aria-hidden="true">
+                <span id="submit-dot" class="cta-indicator-dot h-1.5 w-1.5 rounded-full bg-parchment transition-all duration-200"></span>
+                <span id="submit-arrow" class="cta-indicator-arrow absolute -translate-x-1.5 opacity-0 transition-all duration-200">
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </span>
+              </span>
             </button>
           </div>
         </form>
       </section>
 
-      <!-- Panel 3: Right Panel — Prediction Output & SQLite Log History -->
-      <div class="space-y-6 lg:col-span-7">
-        <!-- 3A. Prediction Result Inspector -->
-        <section aria-labelledby="result-heading" class="panel p-5 sm:p-6">
-          <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="result-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
-              Hasil Prediksi
-            </h2>
-            <span id="result-meta" class="font-mono text-[11px] text-muted tabular-nums">Belum ada inferensi</span>
+      <!-- Right Wing (6 cols): Inverted Cellar Oxblood Verdict Plaque + Live SVG Wine Fingerprint -->
+      <section aria-labelledby="result-heading" class="stage-reveal-delay lg:col-span-6 lg:sticky lg:top-20">
+        <div class="verdict-plaque p-6 sm:p-7">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-oxblood-line pb-4">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-[11px] text-parchment/60">02</span>
+              <h2 id="result-heading" class="text-[13px] font-medium tracking-[-0.01em] text-parchment">
+                Hasil Prediksi &amp; Sidik Kimia
+              </h2>
+            </div>
+            <span id="result-meta" class="font-mono text-[11px] text-parchment/65 tabular-nums">Pratinjau parameter aktif</span>
           </div>
 
-          <!-- Minimalist Empty State -->
-          <div id="result-empty" class="border-t border-divider py-7">
-            <p class="font-serif text-[22px] leading-snug tracking-[-0.015em] text-ink">
-              Siap menganalisis sampel wine.
-            </p>
-            <p class="mt-1.5 max-w-[56ch] text-xs leading-relaxed text-muted">
-              Pilih preset pada panel Parameter Kimia Wine atau sesuaikan nilai fisikokimia, lalu jalankan <span class="font-medium text-ink">Prediksi Kualitas</span>.
-            </p>
-          </div>
+          <!-- Top Stage: Monumental Typographic Verdict + Live 6-Axis SVG Physicochemical Radar -->
+          <div class="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+            <!-- Verdict Column -->
+            <div class="sm:col-span-7">
+              <!-- Empty Prompt State (before first inference) -->
+              <div id="result-empty" class="space-y-3">
+                <span class="inline-flex items-center rounded-full border border-oxblood-line px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-parchment/75">
+                  Siap Inferensi
+                </span>
+                <p class="font-display text-[38px] leading-[1.02] tracking-[-0.02em] text-parchment sm:text-[44px]">
+                  Uji profil <span class="italic text-[#EBC5D3]">fisikokimia</span> wine Anda.
+                </p>
+                <p class="max-w-[34ch] text-xs leading-relaxed text-parchment/70">
+                  Geser slider atau pilih sampel preset untuk melihat bentuk profil kimia secara langsung, lalu tekan <strong class="font-medium text-parchment">Prediksi Kualitas</strong>.
+                </p>
+              </div>
 
-          <!-- Active Prediction Content -->
-          <div id="result-content" class="hidden">
-            <!-- Hero Verdict & Tabular Confidence Readout -->
-            <div class="grid grid-cols-1 gap-5 border-t border-divider pt-5 sm:grid-cols-12 sm:items-end">
-              <div class="sm:col-span-7">
-                <div class="mb-2 flex items-center gap-2">
+              <!-- Active Prediction Verdict -->
+              <div id="result-content" class="hidden space-y-4">
+                <div class="flex items-center gap-2.5">
                   <span
                     id="quality-badge"
-                    class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wide"
+                    class="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide"
                   ></span>
+                  <span class="font-mono text-[11px] text-parchment/60">Kelas kualitas</span>
                 </div>
-                <p id="quality-verdict" class="font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-[36px]"></p>
-              </div>
 
-              <div class="sm:col-span-5 sm:text-right">
-                <span class="block text-[11px] font-medium text-muted">Keyakinan model</span>
-                <span id="confidence-value" class="font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-ink tabular-nums sm:text-[36px]">0,0%</span>
+                <div>
+                  <p id="quality-verdict" class="font-display text-[44px] leading-[0.98] tracking-[-0.025em] text-parchment sm:text-[52px]"></p>
+                  <div class="mt-3 flex items-baseline gap-2.5">
+                    <span id="confidence-value" class="font-display text-[36px] leading-none tracking-[-0.02em] text-[#EBC5D3] tabular-nums">0,0%</span>
+                    <span class="text-xs text-parchment/65">keyakinan model</span>
+                  </div>
+                </div>
+
+                <!-- 2px Architectural Confidence Gauge -->
+                <div
+                  id="confidence-meter"
+                  role="meter"
+                  aria-label="Tingkat keyakinan prediksi model"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  class="h-[3px] w-full overflow-hidden rounded-full bg-parchment/15"
+                >
+                  <div id="confidence-bar" class="confidence-fill h-full rounded-full bg-[#EBC5D3]" style="width: 0%"></div>
+                </div>
               </div>
             </div>
 
-            <!-- Ultra-Thin Architectural Confidence Gauge -->
-            <div class="mt-4">
-              <div
-                id="confidence-meter"
-                role="meter"
-                aria-label="Tingkat keyakinan prediksi model"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-                class="h-[3px] w-full overflow-hidden rounded-full bg-well"
-              >
-                <div id="confidence-bar" class="confidence-fill h-full rounded-full bg-wine" style="width: 0%"></div>
+            <!-- Live SVG Wine Fingerprint Column -->
+            <div class="flex flex-col items-center sm:col-span-5">
+              <div class="relative w-full max-w-[232px]">
+                <svg
+                  id="wine-radar-svg"
+                  viewBox="0 0 240 220"
+                  class="h-auto w-full overflow-visible"
+                  role="img"
+                  aria-label="Grafik radar 6 sumbu profil kimia sampel wine dibandingkan profil kualitas tinggi"
+                >
+                  <g id="radar-grid" stroke="rgba(250, 244, 232, 0.14)" stroke-width="0.8" fill="none"></g>
+                  <polygon
+                    id="radar-benchmark"
+                    fill="none"
+                    stroke="rgba(250, 244, 232, 0.34)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                  ></polygon>
+                  <polygon
+                    id="radar-active"
+                    class="radar-polygon"
+                    fill="rgba(235, 197, 211, 0.24)"
+                    stroke="#FAF4E8"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  ></polygon>
+                  <g id="radar-dots"></g>
+                  <g id="radar-labels" fill="rgba(250, 244, 232, 0.72)" font-family="'IBM Plex Mono', monospace" font-size="8.5"></g>
+                </svg>
+              </div>
+              <div class="mt-1 flex items-center gap-3 font-mono text-[10px] text-parchment/65">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="h-[2px] w-3 bg-parchment"></span>
+                  Sampel aktif
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="h-[1px] w-3 border-t border-dashed border-parchment/60"></span>
+                  Acuan High
+                </span>
               </div>
             </div>
+          </div>
 
-            <!-- Editorial Sommelier AI Analysis (Hairline-Separated, Zero Box Clutter) -->
-            <div class="mt-6 border-t border-divider pt-5">
-              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-medium text-secondary">Analisis Sommelier AI (Gemini)</span>
-                <span
-                  id="ai-source-badge"
-                  class="inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] font-medium"
-                >Gemini 3.5 Flash Lite</span>
-              </div>
-              <p id="ai-explanation" class="max-w-[62ch] text-[14.5px] leading-[1.7] text-ink"></p>
+          <!-- Editorial Sommelier AI Narrative (visible after inference or row click) -->
+          <div id="ai-section" class="hidden mt-6 border-t border-oxblood-line pt-5">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-parchment/65">Analisis Sommelier AI (Gemini)</span>
+              <span
+                id="ai-source-badge"
+                class="inline-flex items-center rounded-full border border-oxblood-line bg-parchment/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-parchment"
+              >Gemini 3.5 Flash Lite</span>
             </div>
+            <p id="ai-explanation" class="max-w-[58ch] text-[14.5px] leading-[1.72] text-parchment/90"></p>
 
-            <!-- Minimalist Flush Native <details> Raw JSON Viewer -->
-            <details id="raw-json-details" class="json-disclosure mt-5 border-t border-divider pt-4">
-              <summary class="rounded text-xs font-medium text-secondary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine">
+            <!-- Flush Native <details> Raw JSON Viewer -->
+            <details id="raw-json-details" class="json-disclosure mt-5 border-t border-oxblood-line pt-3.5">
+              <summary class="rounded text-xs font-medium text-parchment/75 transition-colors hover:text-parchment focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parchment/60">
                 <span>Raw JSON (Request &amp; Response)</span>
               </summary>
               <div class="mt-3.5 space-y-3">
@@ -586,7 +888,7 @@
                   <button
                     id="copy-json-btn"
                     type="button"
-                    class="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-canvas px-2.5 py-1 text-[11px] font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-oxblood-line bg-parchment/5 px-3 py-1 text-[11px] font-medium text-parchment/85 transition-colors hover:bg-parchment/15 hover:text-parchment focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parchment/60"
                   >
                     <i data-lucide="copy" class="h-3 w-3" aria-hidden="true"></i>
                     <span id="copy-json-label">Salin JSON</span>
@@ -594,107 +896,110 @@
                 </div>
                 <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div class="min-w-0">
-                    <div class="mb-1.5 font-mono text-[11px] text-muted">Request Payload</div>
-                    <pre id="raw-request-json" class="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-divider bg-canvas p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
+                    <div class="mb-1.5 font-mono text-[10.5px] text-parchment/60">Request Payload</div>
+                    <pre id="raw-request-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-oxblood-line bg-black/25 p-3 font-mono text-[11px] leading-relaxed text-parchment/90"></pre>
                   </div>
                   <div class="min-w-0">
-                    <div class="mb-1.5 font-mono text-[11px] text-muted">Response Payload</div>
-                    <pre id="raw-response-json" class="max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-divider bg-canvas p-3 font-mono text-[11px] leading-relaxed text-ink"></pre>
+                    <div class="mb-1.5 font-mono text-[10.5px] text-parchment/60">Response Payload</div>
+                    <pre id="raw-response-json" class="max-h-52 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-oxblood-line bg-black/25 p-3 font-mono text-[11px] leading-relaxed text-parchment/90"></pre>
                   </div>
                 </div>
               </div>
             </details>
           </div>
-        </section>
-
-        <!-- 3B. Database History Ledger (GET /history + GET /stats) -->
-        <section aria-labelledby="history-heading" class="panel p-5 sm:p-6">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 id="history-heading" class="text-sm font-semibold tracking-[-0.01em] text-ink">
-                Riwayat Prediksi Database
-              </h2>
-              <p class="mt-0.5 text-xs text-muted">Pilih baris untuk memeriksa analisis lengkap dan JSON di atas.</p>
-            </div>
-
-            <button
-              id="refresh-btn"
-              type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
-            >
-              <span id="refresh-icon" class="inline-flex" aria-hidden="true"><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i></span>
-              <span>Refresh</span>
-            </button>
-          </div>
-
-          <!-- Stripe-Inspired Hairline Metrics Strip (GET /stats) -->
-          <div id="stats-strip" class="mb-4 border-y border-divider py-3">
-            <div class="grid grid-cols-4 divide-x divide-divider tabular-nums">
-              <div class="pr-3">
-                <span class="block text-[11px] text-muted">Total</span>
-                <span id="stats-total" class="mt-0.5 block font-mono text-base font-medium text-ink">0</span>
-              </div>
-              <div class="px-3">
-                <span class="block text-[11px] text-muted">High</span>
-                <span id="stats-high" class="mt-0.5 block font-mono text-base font-medium text-emerald-800">0</span>
-              </div>
-              <div class="px-3">
-                <span class="block text-[11px] text-muted">Medium</span>
-                <span id="stats-medium" class="mt-0.5 block font-mono text-base font-medium text-amber-800">0</span>
-              </div>
-              <div class="pl-3">
-                <span class="block text-[11px] text-muted">Low</span>
-                <span id="stats-low" class="mt-0.5 block font-mono text-base font-medium text-red-800">0</span>
-              </div>
-            </div>
-            <div
-              class="mt-3 flex h-[2px] w-full overflow-hidden rounded-full bg-well"
-              role="img"
-              id="stats-bar"
-              aria-label="Distribusi kualitas prediksi: belum ada data"
-            >
-              <div id="stats-bar-high" class="bg-emerald-700 transition-all duration-300" style="width: 0%"></div>
-              <div id="stats-bar-medium" class="bg-amber-600 transition-all duration-300" style="width: 0%"></div>
-              <div id="stats-bar-low" class="bg-red-700 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div
-            id="history-alert"
-            role="alert"
-            class="mb-3 hidden rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs text-amber-900"
-          ></div>
-
-          <div
-            tabindex="0"
-            role="region"
-            aria-labelledby="history-heading"
-            class="table-wrapper"
-          >
-            <table class="history-table">
-              <caption class="visually-hidden">Daftar riwayat prediksi kualitas wine dari database SQLite</caption>
-              <thead>
-                <tr>
-                  <th scope="col" style="width: 44px;">ID</th>
-                  <th scope="col" style="width: 100px;">Waktu</th>
-                  <th scope="col" style="width: 176px;">Alc / pH / VA</th>
-                  <th scope="col" style="width: 78px;">Prediksi</th>
-                  <th scope="col" style="width: 76px;">Confidence</th>
-                  <th scope="col">Analisis AI</th>
-                </tr>
-              </thead>
-              <tbody id="history-tbody">
-                <tr>
-                  <td colspan="6" class="py-8 text-center text-xs text-muted">
-                    Memuat riwayat prediksi...
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
+
+    <!-- Band 3: Full-Width Editorial SQLite Tasting Ledger -->
+    <section aria-labelledby="history-heading" class="crosshair mt-10 border-t border-hairline pt-7">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-mono text-[11px] text-wine">03</span>
+            <h2 id="history-heading" class="font-display text-[28px] leading-tight tracking-[-0.015em] text-ink">
+              Riwayat Prediksi Database
+            </h2>
+          </div>
+          <p class="mt-0.5 text-xs text-muted">Klik baris mana saja untuk memuat ulang profil kimia, analisis lengkap, dan JSON ke panel atas.</p>
+        </div>
+
+        <button
+          id="refresh-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-paper px-3.5 py-1.5 text-xs font-medium text-secondary transition-colors hover:border-wine-border hover:text-wine disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine"
+        >
+          <span id="refresh-icon" class="inline-flex" aria-hidden="true"><i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i></span>
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      <!-- Hairline 4-Column Stats Strip (GET /stats) -->
+      <div id="stats-strip" class="mb-5 border-y border-hairline bg-paper/70 px-4 py-3.5 rounded-xl">
+        <div class="grid grid-cols-2 gap-y-3 sm:grid-cols-4 sm:divide-x sm:divide-divider tabular-nums">
+          <div class="sm:pr-4">
+            <span class="block font-mono text-[11px] text-muted">Total Tercatat</span>
+            <span id="stats-total" class="mt-0.5 block font-display text-[28px] leading-none text-ink">0</span>
+          </div>
+          <div class="sm:px-4">
+            <span class="block font-mono text-[11px] text-muted">High</span>
+            <span id="stats-high" class="mt-0.5 block font-display text-[28px] leading-none text-emerald-800">0</span>
+          </div>
+          <div class="sm:px-4">
+            <span class="block font-mono text-[11px] text-muted">Medium</span>
+            <span id="stats-medium" class="mt-0.5 block font-display text-[28px] leading-none text-amber-800">0</span>
+          </div>
+          <div class="sm:pl-4">
+            <span class="block font-mono text-[11px] text-muted">Low</span>
+            <span id="stats-low" class="mt-0.5 block font-display text-[28px] leading-none text-wine">0</span>
+          </div>
+        </div>
+        <div
+          class="mt-3.5 flex h-[2px] w-full overflow-hidden rounded-full bg-well"
+          role="img"
+          id="stats-bar"
+          aria-label="Distribusi kualitas prediksi: belum ada data"
+        >
+          <div id="stats-bar-high" class="bg-emerald-700 transition-all duration-300" style="width: 0%"></div>
+          <div id="stats-bar-medium" class="bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+          <div id="stats-bar-low" class="bg-wine transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div
+        id="history-alert"
+        role="alert"
+        class="mb-4 hidden rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-900"
+      ></div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="history-heading"
+        class="table-wrapper"
+      >
+        <table class="history-table">
+          <caption class="visually-hidden">Daftar riwayat prediksi kualitas wine dari database SQLite</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 60px;">ID</th>
+              <th scope="col" style="width: 124px;">Waktu</th>
+              <th scope="col" style="width: 196px;">Alc / pH / VA</th>
+              <th scope="col" style="width: 96px;">Prediksi</th>
+              <th scope="col" style="width: 96px;">Confidence</th>
+              <th scope="col">Analisis AI</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr>
+              <td colspan="6" class="py-8 text-center text-xs text-muted">
+                Memuat riwayat prediksi...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -709,34 +1014,44 @@
         {
           title: 'Keasaman',
           fields: [
-            { key: 'fixed_acidity', label: 'Keasaman Tetap', unit: 'g/dm³', min: 0.1, max: 20, step: 0.1, value: 7.9 },
-            { key: 'volatile_acidity', label: 'Keasaman Volatil', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, value: 0.48 },
-            { key: 'citric_acid', label: 'Asam Sitrat', unit: 'g/dm³', min: 0, max: 2, step: 0.01, value: 0.24 },
-            { key: 'pH', label: 'Tingkat pH', unit: 'pH', min: 2, max: 5, step: 0.01, value: 3.34 },
+            { key: 'fixed_acidity', label: 'Keasaman Tetap', unit: 'g/dm³', min: 0.1, max: 20, step: 0.1, sliderMin: 4, sliderMax: 16, value: 7.9 },
+            { key: 'volatile_acidity', label: 'Keasaman Volatil', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, sliderMin: 0.1, sliderMax: 1.6, value: 0.48 },
+            { key: 'citric_acid', label: 'Asam Sitrat', unit: 'g/dm³', min: 0, max: 2, step: 0.01, sliderMin: 0, sliderMax: 1.0, value: 0.24 },
+            { key: 'pH', label: 'Tingkat pH', unit: 'pH', min: 2, max: 5, step: 0.01, sliderMin: 2.7, sliderMax: 4.0, value: 3.34 },
           ],
         },
         {
           title: 'Sulfur & Mineral',
           fields: [
-            { key: 'free_sulfur_dioxide', label: 'SO₂ Bebas', unit: 'mg/dm³', min: 1, max: 150, step: 1, value: 15 },
-            { key: 'total_sulfur_dioxide', label: 'SO₂ Total', unit: 'mg/dm³', min: 1, max: 400, step: 1, value: 48 },
-            { key: 'sulphates', label: 'Sulfat', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, value: 0.63 },
-            { key: 'chlorides', label: 'Klorida', unit: 'g/dm³', min: 0.001, max: 1, step: 0.001, value: 0.078 },
+            { key: 'free_sulfur_dioxide', label: 'SO₂ Bebas', unit: 'mg/dm³', min: 1, max: 150, step: 1, sliderMin: 1, sliderMax: 75, value: 15 },
+            { key: 'total_sulfur_dioxide', label: 'SO₂ Total', unit: 'mg/dm³', min: 1, max: 400, step: 1, sliderMin: 6, sliderMax: 220, value: 48 },
+            { key: 'sulphates', label: 'Sulfat', unit: 'g/dm³', min: 0.01, max: 3, step: 0.01, sliderMin: 0.3, sliderMax: 1.6, value: 0.63 },
+            { key: 'chlorides', label: 'Klorida', unit: 'g/dm³', min: 0.001, max: 1, step: 0.001, sliderMin: 0.01, sliderMax: 0.35, value: 0.078 },
           ],
         },
         {
           title: 'Struktur & Alkohol',
           fields: [
-            { key: 'residual_sugar', label: 'Gula Residu', unit: 'g/dm³', min: 0.1, max: 50, step: 0.1, value: 2.2 },
-            { key: 'density', label: 'Densitas', unit: 'g/cm³', min: 0.98, max: 1.05, step: 0.0001, value: 0.9968 },
-            { key: 'alcohol', label: 'Kadar Alkohol', unit: '% vol', min: 5, max: 20, step: 0.1, value: 10.6, fullSpan: true },
+            { key: 'residual_sugar', label: 'Gula Residu', unit: 'g/dm³', min: 0.1, max: 50, step: 0.1, sliderMin: 0.9, sliderMax: 15, value: 2.2 },
+            { key: 'density', label: 'Densitas', unit: 'g/cm³', min: 0.98, max: 1.05, step: 0.0001, sliderMin: 0.99, sliderMax: 1.004, value: 0.9968 },
+            { key: 'alcohol', label: 'Kadar Alkohol', unit: '% vol', min: 5, max: 20, step: 0.1, sliderMin: 8.4, sliderMax: 15, value: 10.6, fullSpan: true },
           ],
         },
       ];
 
       const PARAMETERS = PARAMETER_GROUPS.flatMap((group) => group.fields);
 
-      // UCI Red Wine representative profiles verified against wine_model.pkl (PRD.md §4)
+      // 6 key physicochemical axes driving UCI Red Wine quality classification
+      const RADAR_AXES = [
+        { key: 'alcohol', label: 'Alkohol', min: 8.4, max: 14.5 },
+        { key: 'sulphates', label: 'Sulfat', min: 0.33, max: 1.3 },
+        { key: 'citric_acid', label: 'Sitrat', min: 0.0, max: 0.8 },
+        { key: 'fixed_acidity', label: 'Asam Tetap', min: 4.6, max: 14.0 },
+        { key: 'total_sulfur_dioxide', label: 'SO₂ Total', min: 10, max: 180 },
+        { key: 'volatile_acidity', label: 'Volatil', min: 0.12, max: 1.2 },
+      ];
+
+      // UCI Red Wine representative profiles verified against wine_model.pkl
       const PRESETS = {
         high: {
           fixed_acidity: 8.5,
@@ -781,18 +1096,21 @@
 
       const LABEL_STYLES = {
         High: {
-          badgeClass: 'bg-emerald-50 text-emerald-900',
-          barClass: 'bg-emerald-700',
+          plaqueBadge: 'bg-emerald-400/15 text-emerald-200 border border-emerald-300/30',
+          tableBadge: 'bg-emerald-50 text-emerald-900',
+          barClass: 'bg-emerald-300',
           verdict: 'Kualitas Tinggi',
         },
         Medium: {
-          badgeClass: 'bg-amber-50 text-amber-900',
-          barClass: 'bg-amber-600',
+          plaqueBadge: 'bg-amber-300/15 text-amber-200 border border-amber-200/30',
+          tableBadge: 'bg-amber-50 text-amber-900',
+          barClass: 'bg-amber-300',
           verdict: 'Kualitas Sedang',
         },
         Low: {
-          badgeClass: 'bg-red-50 text-red-900',
-          barClass: 'bg-red-700',
+          plaqueBadge: 'bg-rose-400/20 text-rose-200 border border-rose-300/35',
+          tableBadge: 'bg-wine-tint text-wine',
+          barClass: 'bg-rose-300',
           verdict: 'Kualitas Rendah',
         },
       };
@@ -802,9 +1120,12 @@
         selectedLogId: null,
         lastJsonPair: null,
         historyRows: [],
+        displayedConfidence: 0,
+        counterRafId: null,
       };
 
       const els = {
+        mastheadCount: document.getElementById('masthead-count'),
         statusPill: document.getElementById('status-pill'),
         statusDot: document.getElementById('status-dot'),
         statusText: document.getElementById('status-text'),
@@ -813,9 +1134,11 @@
         formAlert: document.getElementById('form-alert'),
         submitBtn: document.getElementById('submit-btn'),
         submitSpinner: document.getElementById('submit-spinner'),
-        submitIcon: document.getElementById('submit-icon'),
-        submitLabel: document.getElementById('submit-label'),
-        presetButtons: [...document.querySelectorAll('.preset-tab')],
+        submitLabelPrimary: document.getElementById('submit-label-primary'),
+        submitLabelAlt: document.getElementById('submit-label-alt'),
+        submitDot: document.getElementById('submit-dot'),
+        submitArrow: document.getElementById('submit-arrow'),
+        presetButtons: [...document.querySelectorAll('.preset-pill')],
         resultMeta: document.getElementById('result-meta'),
         resultEmpty: document.getElementById('result-empty'),
         resultContent: document.getElementById('result-content'),
@@ -824,12 +1147,18 @@
         confidenceValue: document.getElementById('confidence-value'),
         confidenceMeter: document.getElementById('confidence-meter'),
         confidenceBar: document.getElementById('confidence-bar'),
+        aiSection: document.getElementById('ai-section'),
         aiSourceBadge: document.getElementById('ai-source-badge'),
         aiExplanation: document.getElementById('ai-explanation'),
         rawRequestJson: document.getElementById('raw-request-json'),
         rawResponseJson: document.getElementById('raw-response-json'),
         copyJsonBtn: document.getElementById('copy-json-btn'),
         copyJsonLabel: document.getElementById('copy-json-label'),
+        radarGrid: document.getElementById('radar-grid'),
+        radarBenchmark: document.getElementById('radar-benchmark'),
+        radarActive: document.getElementById('radar-active'),
+        radarDots: document.getElementById('radar-dots'),
+        radarLabels: document.getElementById('radar-labels'),
         refreshBtn: document.getElementById('refresh-btn'),
         refreshIcon: document.getElementById('refresh-icon'),
         historyAlert: document.getElementById('history-alert'),
@@ -843,6 +1172,9 @@
         statsBarMedium: document.getElementById('stats-bar-medium'),
         statsBarLow: document.getElementById('stats-bar-low'),
       };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
 
       const timeFormatter = new Intl.DateTimeFormat('id-ID', {
         day: '2-digit',
@@ -869,7 +1201,6 @@
         return Math.max(0, Math.min(100, pct));
       };
 
-      // Backend contract returns parsed dict; handle JSON-stringified payloads defensively
       const parseInputPayload = (payload) => {
         if (payload && typeof payload === 'object') return payload;
         if (typeof payload === 'string') {
@@ -946,6 +1277,88 @@
         }
       }
 
+      // --- Live 6-Axis Physicochemical SVG Fingerprint ---
+      const RADAR_CX = 120;
+      const RADAR_CY = 110;
+      const RADAR_R = 72;
+
+      function radarPoint(axisIndex, ratio) {
+        const angle = -Math.PI / 2 + (axisIndex * 2 * Math.PI) / RADAR_AXES.length;
+        const clamped = Math.max(0.08, Math.min(1, ratio));
+        return [
+          RADAR_CX + Math.cos(angle) * RADAR_R * clamped,
+          RADAR_CY + Math.sin(angle) * RADAR_R * clamped,
+        ];
+      }
+
+      function payloadToRadarPoints(payload) {
+        return RADAR_AXES.map((axis, idx) => {
+          const val = Number(payload[axis.key]);
+          const ratio = Number.isFinite(val) ? (val - axis.min) / (axis.max - axis.min) : 0.2;
+          return radarPoint(idx, ratio);
+        });
+      }
+
+      function initRadarGeometry() {
+        // 3 concentric hexagonal rings + 6 spoke lines
+        for (const ring of [0.35, 0.68, 1]) {
+          const poly = document.createElementNS(SVG_NS, 'polygon');
+          const pts = RADAR_AXES.map((_, idx) => radarPoint(idx, ring).map((n) => n.toFixed(1)).join(',')).join(' ');
+          poly.setAttribute('points', pts);
+          els.radarGrid.append(poly);
+        }
+
+        RADAR_AXES.forEach((axis, idx) => {
+          const [x, y] = radarPoint(idx, 1);
+          const line = document.createElementNS(SVG_NS, 'line');
+          line.setAttribute('x1', String(RADAR_CX));
+          line.setAttribute('y1', String(RADAR_CY));
+          line.setAttribute('x2', x.toFixed(1));
+          line.setAttribute('y2', y.toFixed(1));
+          els.radarGrid.append(line);
+
+          const [lx, ly] = radarPoint(idx, 1.24);
+          const text = document.createElementNS(SVG_NS, 'text');
+          text.setAttribute('x', lx.toFixed(1));
+          text.setAttribute('y', (ly + 3).toFixed(1));
+          text.setAttribute('text-anchor', lx < RADAR_CX - 10 ? 'end' : lx > RADAR_CX + 10 ? 'start' : 'middle');
+          text.textContent = axis.label;
+          els.radarLabels.append(text);
+        });
+
+        const benchPts = payloadToRadarPoints(PRESETS.high)
+          .map((p) => p.map((n) => n.toFixed(1)).join(','))
+          .join(' ');
+        els.radarBenchmark.setAttribute('points', benchPts);
+      }
+
+      function renderRadar(payload) {
+        const pts = payloadToRadarPoints(payload);
+        els.radarActive.setAttribute('points', pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' '));
+
+        const dotsFrag = document.createDocumentFragment();
+        for (const [x, y] of pts) {
+          const dot = document.createElementNS(SVG_NS, 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', '2.5');
+          dot.setAttribute('fill', '#FAF4E8');
+          dotsFrag.append(dot);
+        }
+        els.radarDots.replaceChildren(dotsFrag);
+      }
+
+      // --- Native Range Slider CSS Variable Sync (modern-web-guidance: slider fallback) ---
+      function syncSliderStyle(slider, unit) {
+        const min = Number(slider.min || 0);
+        const max = Number(slider.max || 100);
+        const clamped = Math.max(min, Math.min(max, Number(slider.value)));
+        slider.style.setProperty('--attr-min', String(min));
+        slider.style.setProperty('--attr-max', String(max));
+        slider.style.setProperty('--control-value', String(clamped));
+        slider.setAttribute('aria-valuetext', `${slider.value} ${unit}`);
+      }
+
       // --- Accessible post-interaction validation sync (:user-invalid + ARIA live region) ---
       const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
       const dirtyMap = new WeakMap();
@@ -983,14 +1396,14 @@
       };
 
       const syncFieldAria = (input, shouldAnnounce = false) => {
-        if (!input.matches?.('input')) return;
+        if (!input.matches?.('input[type="number"]')) return;
         const isInvalid = supportsUserInvalid
           ? input.matches(':user-invalid')
           : input.classList.contains('user-invalid-fallback');
 
-        const shell = input.closest('.input-shell');
-        if (shell && !supportsUserInvalid) {
-          shell.classList.toggle('shell-invalid-fallback', isInvalid);
+        const cell = input.closest('.assay-cell');
+        if (cell && !supportsUserInvalid) {
+          cell.classList.toggle('cell-invalid-fallback', isInvalid);
         }
 
         if (isInvalid) {
@@ -1018,27 +1431,33 @@
 
         PARAMETER_GROUPS.forEach((group, groupIdx) => {
           const fieldset = document.createElement('fieldset');
-          fieldset.className = groupIdx > 0 ? 'border-t border-divider pt-3' : '';
+          fieldset.className = groupIdx > 0 ? 'border-t border-divider pt-3.5' : '';
 
           const legend = document.createElement('legend');
-          legend.className = 'mb-2 pr-2.5 text-[11px] font-medium text-muted';
+          legend.className = 'mb-2 pr-2.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted';
           legend.textContent = group.title;
           fieldset.append(legend);
 
           const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-1 gap-x-3 gap-y-2.5 sm:grid-cols-2';
+          grid.className = 'grid grid-cols-1 gap-2.5 sm:grid-cols-2';
 
           for (const param of group.fields) {
-            const field = document.createElement('div');
-            field.className = param.fullSpan ? 'sm:col-span-2' : '';
+            const wrapper = document.createElement('div');
+            wrapper.className = param.fullSpan ? 'sm:col-span-2' : '';
+
+            const cell = document.createElement('div');
+            cell.className = 'assay-cell';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'flex items-baseline justify-between gap-2';
 
             const label = document.createElement('label');
             label.htmlFor = `input-${param.key}`;
-            label.className = 'mb-1 block text-xs font-medium text-secondary';
+            label.className = 'text-xs font-medium text-secondary';
             label.textContent = param.label;
 
-            const shell = document.createElement('div');
-            shell.className = 'input-shell';
+            const numWrap = document.createElement('div');
+            numWrap.className = 'param-num-wrap';
 
             const input = document.createElement('input');
             input.type = 'number';
@@ -1059,7 +1478,44 @@
             unit.setAttribute('aria-hidden', 'true');
             unit.textContent = param.unit;
 
-            shell.append(input, unit);
+            numWrap.append(input, unit);
+            topRow.append(label, numWrap);
+
+            // Synchronized native range slider scoped to typical UCI Wine range for smooth dragging
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.id = `slider-${param.key}`;
+            slider.min = String(param.sliderMin);
+            slider.max = String(param.sliderMax);
+            slider.step = String(param.step);
+            slider.value = String(param.value);
+            slider.className = 'assay-slider';
+            slider.setAttribute('aria-label', `Slider ${param.label}`);
+            syncSliderStyle(slider, param.unit);
+
+            slider.addEventListener('input', () => {
+              input.value = slider.value;
+              syncSliderStyle(slider, param.unit);
+              setActivePreset(null);
+              if (param.key === 'free_sulfur_dioxide' || param.key === 'total_sulfur_dioxide') {
+                syncSulfurConstraint();
+                syncFieldAria(document.getElementById('input-free_sulfur_dioxide'));
+              } else {
+                syncFieldAria(input);
+              }
+              renderRadar(readFormPayload());
+            });
+
+            input.addEventListener('input', () => {
+              const num = Number(input.value);
+              if (Number.isFinite(num)) {
+                slider.value = String(Math.max(param.sliderMin, Math.min(param.sliderMax, num)));
+                syncSliderStyle(slider, param.unit);
+              }
+              renderRadar(readFormPayload());
+            });
+
+            cell.append(topRow, slider);
 
             const errorMsg = document.createElement('div');
             errorMsg.id = `error-${param.key}`;
@@ -1075,8 +1531,8 @@
             errorText.textContent = `Isi nilai ${param.min}–${param.max} ${param.unit}.`;
 
             errorMsg.append(errorIcon, errorText);
-            field.append(label, shell, errorMsg);
-            grid.append(field);
+            wrapper.append(cell, errorMsg);
+            grid.append(wrapper);
           }
 
           fieldset.append(grid);
@@ -1086,7 +1542,6 @@
         els.fieldsContainer.replaceChildren(fragment);
       }
 
-      // Enforce cross-field sulfur constraint matching WineInput.check_sulfur in app.py
       function syncSulfurConstraint() {
         const freeInput = document.getElementById('input-free_sulfur_dioxide');
         const totalInput = document.getElementById('input-total_sulfur_dioxide');
@@ -1115,7 +1570,7 @@
 
         els.form.addEventListener('blur', (e) => {
           const input = e.target;
-          if (!input.matches?.('input')) return;
+          if (!input.matches?.('input[type="number"]')) return;
           if (input.name === 'free_sulfur_dioxide' || input.name === 'total_sulfur_dioxide') {
             syncSulfurConstraint();
           }
@@ -1131,7 +1586,7 @@
 
         els.form.addEventListener('input', (e) => {
           const input = e.target;
-          if (!input.matches?.('input')) return;
+          if (!input.matches?.('input[type="number"]')) return;
           setActivePreset(null);
           if (input.name === 'free_sulfur_dioxide' || input.name === 'total_sulfur_dioxide') {
             syncSulfurConstraint();
@@ -1150,6 +1605,7 @@
 
         els.form.addEventListener('invalid', (e) => {
           const input = e.target;
+          if (!input.matches?.('input[type="number"]')) return;
           announcedFields.add(input);
           if (!supportsUserInvalid) {
             dirtyMap.set(input, { interacted: true, blurred: true });
@@ -1158,6 +1614,21 @@
             syncFieldAria(input);
           }
         }, true);
+      }
+
+      // Subtle Lusion-inspired magnetic pointer pull on desktop fine pointers only
+      function wireMagneticButton(button) {
+        if (!window.matchMedia('(pointer: fine)').matches) return;
+        button.addEventListener('pointermove', (event) => {
+          if (prefersReducedMotion.matches || button.disabled) return;
+          const rect = button.getBoundingClientRect();
+          const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          button.style.transform = `translate3d(${(dx * 3).toFixed(2)}px, ${(dy * 2.5).toFixed(2)}px, 0)`;
+        });
+        button.addEventListener('pointerleave', () => {
+          button.style.transform = '';
+        });
       }
 
       // --- Pure DOM Render Functions ---
@@ -1180,17 +1651,21 @@
         }
       }
 
-      function applyPreset(presetKey) {
-        const preset = PRESETS[presetKey];
-        if (!preset) return;
+      function populateInputsFromPayload(payload, presetKey = null) {
         for (const param of PARAMETERS) {
           const input = document.getElementById(`input-${param.key}`);
-          if (!input) continue;
-          input.value = String(preset[param.key]);
+          const slider = document.getElementById(`slider-${param.key}`);
+          if (!input || payload[param.key] === undefined) continue;
+          const val = Number(payload[param.key]);
+          input.value = String(val);
           input.setCustomValidity('');
           input.classList.remove('user-invalid-fallback');
-          input.closest('.input-shell')?.classList.remove('shell-invalid-fallback');
+          input.closest('.assay-cell')?.classList.remove('cell-invalid-fallback');
           dirtyMap.delete(input);
+          if (slider && Number.isFinite(val)) {
+            slider.value = String(Math.max(param.sliderMin, Math.min(param.sliderMax, val)));
+            syncSliderStyle(slider, param.unit);
+          }
         }
         syncSulfurConstraint();
         for (const param of PARAMETERS) {
@@ -1199,6 +1674,13 @@
         }
         renderFormAlert('');
         setActivePreset(presetKey);
+        renderRadar(readFormPayload());
+      }
+
+      function applyPreset(presetKey) {
+        const preset = PRESETS[presetKey];
+        if (!preset) return;
+        populateInputsFromPayload(preset, presetKey);
       }
 
       function renderFormAlert(message) {
@@ -1224,9 +1706,13 @@
       function setSubmitting(isBusy) {
         els.submitBtn.disabled = isBusy;
         els.submitBtn.setAttribute('aria-busy', String(isBusy));
-        els.submitLabel.textContent = isBusy ? 'Menjalankan inferensi...' : 'Prediksi Kualitas';
+        const label = isBusy ? 'Menjalankan inferensi...' : 'Prediksi Kualitas';
+        els.submitLabelPrimary.textContent = label;
+        els.submitLabelAlt.textContent = label;
         els.submitSpinner.classList.toggle('hidden', !isBusy);
-        els.submitIcon.classList.toggle('hidden', isBusy);
+        els.submitDot.classList.toggle('hidden', isBusy);
+        els.submitArrow.classList.toggle('hidden', isBusy);
+        if (isBusy) els.submitBtn.style.transform = '';
       }
 
       function setRefreshing(isBusy) {
@@ -1234,13 +1720,38 @@
         els.refreshIcon.classList.toggle('spin-active', isBusy);
       }
 
+      function animateConfidenceCounter(targetPct) {
+        if (state.counterRafId) cancelAnimationFrame(state.counterRafId);
+        if (prefersReducedMotion.matches) {
+          state.displayedConfidence = targetPct;
+          els.confidenceValue.textContent = `${pctFormatter.format(targetPct)}%`;
+          return;
+        }
+
+        const startVal = state.displayedConfidence;
+        const startTime = performance.now();
+        const duration = 480;
+
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = startVal + (targetPct - startVal) * eased;
+          state.displayedConfidence = current;
+          els.confidenceValue.textContent = `${pctFormatter.format(current)}%`;
+          if (progress < 1) {
+            state.counterRafId = requestAnimationFrame(tick);
+          }
+        };
+        state.counterRafId = requestAnimationFrame(tick);
+      }
+
       function createQualityBadge(label) {
         const style = LABEL_STYLES[label] || {
-          badgeClass: 'bg-well text-ink',
+          tableBadge: 'bg-well text-ink',
           verdict: label || '—',
         };
         const span = document.createElement('span');
-        span.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${style.badgeClass}`;
+        span.className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium ${style.tableBadge}`;
         span.textContent = label || '—';
         return span;
       }
@@ -1248,8 +1759,8 @@
       function renderResult(responseData, requestPayload, { sourceLabel = 'Inferensi terbaru' } = {}) {
         const label = responseData.predicted_label || 'Medium';
         const style = LABEL_STYLES[label] || {
-          badgeClass: 'bg-well text-ink',
-          barClass: 'bg-wine',
+          plaqueBadge: 'bg-parchment/15 text-parchment',
+          barClass: 'bg-parchment',
           verdict: label,
         };
         const pct = normalizeConfidencePct(responseData.confidence);
@@ -1257,13 +1768,14 @@
 
         els.resultEmpty.classList.add('hidden');
         els.resultContent.classList.remove('hidden');
+        els.aiSection.classList.remove('hidden');
 
         els.resultMeta.textContent = `#${responseData.id ?? '—'} · ${formatTimestamp(responseData.created_at)} · ${sourceLabel}`;
-        els.qualityBadge.className = `inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${style.badgeClass}`;
+        els.qualityBadge.className = `inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide ${style.plaqueBadge}`;
         els.qualityBadge.textContent = label;
         els.qualityVerdict.textContent = style.verdict;
 
-        els.confidenceValue.textContent = pctText;
+        animateConfidenceCounter(pct);
         els.confidenceMeter.setAttribute('aria-valuenow', pct.toFixed(1));
         els.confidenceMeter.setAttribute('aria-valuetext', pctText);
         els.confidenceBar.className = `confidence-fill h-full rounded-full ${style.barClass}`;
@@ -1273,8 +1785,8 @@
         const isLocalFallback = explanationText.startsWith('Ringkasan lokal');
         els.aiSourceBadge.textContent = isLocalFallback ? 'Fallback Lokal' : 'Gemini 3.5 Flash Lite';
         els.aiSourceBadge.className = isLocalFallback
-          ? 'inline-flex items-center rounded-md bg-well px-2 py-0.5 font-mono text-[11px] font-medium text-secondary'
-          : 'inline-flex items-center rounded-md bg-wine-tint px-2 py-0.5 font-mono text-[11px] font-medium text-wine';
+          ? 'inline-flex items-center rounded-full border border-oxblood-line bg-parchment/5 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-parchment/75'
+          : 'inline-flex items-center rounded-full border border-[#EBC5D3]/40 bg-[#EBC5D3]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#FAF4E8]';
         els.aiExplanation.textContent = explanationText;
 
         const formattedRequest = requestPayload ?? {};
@@ -1289,6 +1801,10 @@
         state.lastJsonPair = { request: formattedRequest, response: formattedResponse };
         els.rawRequestJson.textContent = JSON.stringify(formattedRequest, null, 2);
         els.rawResponseJson.textContent = JSON.stringify(formattedResponse, null, 2);
+
+        if (requestPayload && Object.keys(requestPayload).length) {
+          renderRadar(requestPayload);
+        }
       }
 
       function renderStats(stats) {
@@ -1298,6 +1814,7 @@
         const medium = Number(byLabel.Medium) || 0;
         const low = Number(byLabel.Low) || 0;
 
+        els.mastheadCount.textContent = `${total} log SQLite`;
         els.statsTotal.textContent = String(total);
         els.statsHigh.textContent = String(high);
         els.statsMedium.textContent = String(medium);
@@ -1359,7 +1876,7 @@
           tdTime.textContent = formatTimestamp(item.created_at);
 
           const tdMetrics = document.createElement('td');
-          tdMetrics.className = 'font-mono text-[11px] text-ink whitespace-nowrap tabular-nums overflow-hidden text-ellipsis';
+          tdMetrics.className = 'font-mono text-xs text-ink whitespace-nowrap tabular-nums';
           const alc = payload.alcohol ?? '—';
           const ph = payload.pH ?? '—';
           const va = payload.volatile_acidity ?? '—';
@@ -1381,6 +1898,7 @@
 
           const inspectRecord = () => {
             state.selectedLogId = item.id;
+            populateInputsFromPayload(payload, null);
             renderResult(item, payload, { sourceLabel: 'Riwayat SQLite' });
             for (const rowNode of els.historyTbody.querySelectorAll('tr[data-log-id]')) {
               rowNode.dataset.selected = rowNode.dataset.logId === String(item.id) ? 'true' : 'false';
@@ -1511,9 +2029,11 @@
       }
 
       // --- Bootstrap ---
+      initRadarGeometry();
       buildParameterInputs();
       wireValidationSync();
-      setActivePreset('medium');
+      wireMagneticButton(els.submitBtn);
+      applyPreset('medium');
 
       for (const btn of els.presetButtons) {
         btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
