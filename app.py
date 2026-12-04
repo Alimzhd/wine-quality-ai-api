@@ -83,7 +83,7 @@ async def lifespan(app: FastAPI):
     key = os.getenv("GEMINI_API_KEY", "").strip()
     app.state.gemini = None
     if key and key != "your_api_key_here":
-        options = types.HttpOptions(timeout=4000, retry_options=types.HttpRetryOptions(attempts=1))
+        options = types.HttpOptions(timeout=10000, retry_options=types.HttpRetryOptions(attempts=1))
         async with genai.Client(api_key=key, http_options=options).aio as client:
             app.state.gemini = client
             yield
@@ -120,9 +120,9 @@ async def unexpected_error(request: Request, exc: Exception):
 async def explain_wine(client, wine: WineInput, label: str, confidence: float) -> str:
     if client is not None:
         try:
-            async with asyncio.timeout(5):
+            async with asyncio.timeout(10):
                 response = await client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model="gemini-3.5-flash-lite",
                     contents=json.dumps({"kelas": label, "confidence": confidence, **wine.model_dump()}),
                     config=types.GenerateContentConfig(
                         system_instruction=(
@@ -133,7 +133,6 @@ async def explain_wine(client, wine: WineInput, label: str, confidence: float) -
                             "sebagai keyakinan model. Hindari mengarang aroma, rasa, atau hubungan sebab-akibat."
                         ),
                         temperature=0.2, max_output_tokens=160,
-                        thinking_config=types.ThinkingConfig(thinking_budget=0),
                     ),
                 )
             summary = (response.text or "").strip()

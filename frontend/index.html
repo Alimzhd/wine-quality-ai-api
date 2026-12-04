@@ -571,7 +571,7 @@
                 <span
                   id="ai-source-badge"
                   class="inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] font-medium"
-                >Gemini 2.5 Flash</span>
+                >Gemini 3.5 Flash Lite</span>
               </div>
               <p id="ai-explanation" class="max-w-[62ch] text-[14.5px] leading-[1.7] text-ink"></p>
             </div>
@@ -1271,7 +1271,7 @@
 
         const explanationText = responseData.ai_explanation || 'Analisis AI tidak tersedia.';
         const isLocalFallback = explanationText.startsWith('Ringkasan lokal');
-        els.aiSourceBadge.textContent = isLocalFallback ? 'Fallback Lokal' : 'Gemini 2.5 Flash';
+        els.aiSourceBadge.textContent = isLocalFallback ? 'Fallback Lokal' : 'Gemini 3.5 Flash Lite';
         els.aiSourceBadge.className = isLocalFallback
           ? 'inline-flex items-center rounded-md bg-well px-2 py-0.5 font-mono text-[11px] font-medium text-secondary'
           : 'inline-flex items-center rounded-md bg-wine-tint px-2 py-0.5 font-mono text-[11px] font-medium text-wine';

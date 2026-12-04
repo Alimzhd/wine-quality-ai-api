@@ -1,6 +1,6 @@
 # VinoSense AI — Prediksi Kualitas Wine
 
-API lokal untuk memperkirakan kategori skor panel pencicip red Vinho Verde dari 11 pengukuran laboratorium. Random Forest memilih kelas dan menghasilkan confidence. Gemini 2.5 Flash menjelaskan hasil dalam bahasa Indonesia bila kunci tersedia. API menyimpan input dan hasil ke SQLite sebelum mengirim respons sukses.
+API lokal untuk memperkirakan kategori skor panel pencicip red Vinho Verde dari 11 pengukuran laboratorium. Random Forest memilih kelas dan menghasilkan confidence. Gemini 3.5 Flash Lite menjelaskan hasil dalam bahasa Indonesia bila kunci tersedia. API menyimpan input dan hasil ke SQLite sebelum mengirim respons sukses.
 
 ## Jalankan
 
