@@ -42,7 +42,8 @@
       <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         <section aria-labelledby="input-panel-heading" class="glass-surface p-4 sm:p-5 lg:col-span-6">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="input-panel-heading" class="text-[15px] font-semibold tracking-[-0.015em] text-ink">
+            <h2 id="input-panel-heading" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.015em] text-ink">
+              <span class="panel-icon" aria-hidden="true"><i data-lucide="flask-conical" class="h-4 w-4"></i></span>
               Parameter Kimia Wine
             </h2>
             <span class="rounded-full bg-black/[0.045] px-2.5 py-0.5 font-mono-ui text-[11px] font-medium text-muted">
@@ -74,7 +75,8 @@
 
         <section aria-labelledby="result-heading" class="glass-surface p-5 sm:p-6 lg:col-span-6 lg:sticky lg:top-20">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="result-heading" class="text-[15px] font-semibold tracking-[-0.015em] text-ink">
+            <h2 id="result-heading" class="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.015em] text-ink">
+              <span class="panel-icon" aria-hidden="true"><i data-lucide="gauge" class="h-4 w-4"></i></span>
               Hasil Prediksi &amp; Profil Kimia
             </h2>
             <span id="result-meta" class="font-mono-ui text-[11px] text-muted tabular-nums">Pratinjau parameter aktif</span>
@@ -175,11 +177,14 @@
 
       <section aria-labelledby="history-heading" class="glass-surface p-5 sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="history-heading" class="text-[16px] font-semibold tracking-[-0.02em] text-ink">
-              Riwayat Prediksi Database
-            </h2>
-            <p class="mt-0.5 text-xs text-muted">Pilih baris untuk memuat parameter, grafik profil, dan analisis lengkap ke panel atas.</p>
+          <div class="flex items-start gap-2.5">
+            <span class="panel-icon mt-0.5" aria-hidden="true"><i data-lucide="database" class="h-4 w-4"></i></span>
+            <div>
+              <h2 id="history-heading" class="text-[16px] font-semibold tracking-[-0.02em] text-ink">
+                Riwayat Prediksi Database
+              </h2>
+              <p class="mt-0.5 text-xs text-muted">Pilih baris untuk memuat parameter, grafik profil, dan analisis lengkap ke panel atas.</p>
+            </div>
           </div>
 
           <button id="refresh-btn" type="button" class="btn-refresh">

@@ -10,6 +10,71 @@
   --font-brand: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Material 3 shape + motion tokens */
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --state-hover: rgba(24, 20, 22, 0.045);
+  --state-press: rgba(24, 20, 22, 0.08);
+
+  /* Thumb keeps >= 3:1 against the canvas for macOS overlay scrollbars */
+  --scrollbar-thumb: #8A8285;
+  --scrollbar-track: transparent;
+}
+
+html {
+  accent-color: var(--wine);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.table-wrapper,
+.code-well {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .table-wrapper,
+  .code-well {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  .table-wrapper::-webkit-scrollbar,
+  .code-well::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .table-wrapper::-webkit-scrollbar-thumb,
+  .code-well::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  html::-webkit-scrollbar-track,
+  .table-wrapper::-webkit-scrollbar-track,
+  .code-well::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Panel heading glyph: M3 tonal icon container */
+.panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(109, 29, 58, 0.09);
+  color: var(--wine);
 }
 
 ::selection {
@@ -57,7 +122,7 @@ body {
   background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(18px) saturate(155%);
   backdrop-filter: blur(18px) saturate(155%);
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     0 0 0 1px rgba(24, 20, 22, 0.05),
@@ -67,16 +132,26 @@ body {
 
 .tonal-group {
   background: rgba(244, 242, 237, 0.78);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid rgba(24, 20, 22, 0.055);
   overflow: hidden;
 }
 
 .verdict-well {
   background: linear-gradient(140deg, rgba(109, 29, 58, 0.06) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(244, 242, 237, 0.65) 100%);
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid rgba(109, 29, 58, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Without blur the translucent fills lose legibility, so fall back to solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-surface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #FCFBF9;
+  }
 }
 
 /* Status & Action Pills */
@@ -259,7 +334,7 @@ body {
   transition: background-color 120ms ease;
 }
 
-.param-row:hover { background-color: rgba(255, 255, 255, 0.55); }
+.param-row:hover { background-color: rgba(255, 255, 255, 0.62); }
 .param-row:focus-within { background-color: rgba(255, 255, 255, 0.82); }
 
 .param-row-grid {
@@ -333,8 +408,8 @@ body {
 
 /* Native Apple-style range slider (modern-web-guidance: slider) with >= 3:1 track contrast */
 input[type="range"].mac-slider {
-  --slider-track-size: 3px;
-  --slider-thumb-size: 14px;
+  --slider-track-size: 4px;
+  --slider-thumb-size: 16px;
   --slider-track-radius: 999px;
   --slider-thumb-radius: 50%;
   --slider-track-color: #928A84;
@@ -480,7 +555,22 @@ input[type="range"].mac-slider:focus-visible {
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.cta-primary:active:not(:disabled) { transform: scale(0.985); }
+.cta-primary:active:not(:disabled) { transform: scale(0.98); }
+
+.pill-neutral:active,
+.btn-refresh:active:not(:disabled),
+.btn-copy:active,
+.preset-seg:active {
+  transform: scale(0.97);
+}
+
+.pill-neutral,
+.btn-refresh,
+.btn-copy,
+.preset-seg,
+.cta-primary {
+  transition-timing-function: var(--ease-emphasized);
+}
 .cta-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 .cta-primary:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 
@@ -617,7 +707,8 @@ table.history-table tbody tr[data-log-id] {
   transition: background-color 110ms ease;
 }
 
-table.history-table tbody tr[data-log-id]:hover { background-color: rgba(109, 29, 58, 0.04); }
+table.history-table tbody tr[data-log-id]:hover { background-color: var(--state-hover); }
+table.history-table tbody tr[data-log-id]:active { background-color: var(--state-press); }
 table.history-table tbody tr[data-selected="true"] { background-color: rgba(109, 29, 58, 0.075); }
 table.history-table tbody tr[data-selected="true"] th:first-child { box-shadow: inset 3px 0 0 var(--wine); }
 
